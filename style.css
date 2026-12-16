@@ -1,0 +1,76 @@
+
+:root{--bg:#050706;--karte:#0e1210;--karte2:#151a17;--rand:rgba(46,230,101,.16);--linie:#1d2420;
+--text:#eef1f3;--leise:#8f9a94;--gruen:#2ee665;--gruen2:#14a83f;--gold:#e0b04a;--gold2:#a8771f;--silber:#d9dee3;
+--rot:#e0453a;--auf:rgba(46,230,101,.10);--ab:rgba(224,69,58,.10);
+--titel:"Segoe UI Black","Arial Black","Helvetica Neue",system-ui,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+background:radial-gradient(1100px 500px at 100% 0,rgba(46,230,101,.10),transparent 60%),
+radial-gradient(900px 500px at 0 100%,rgba(46,230,101,.06),transparent 60%),
+repeating-linear-gradient(115deg,rgba(255,255,255,.012) 0 2px,transparent 2px 9px),var(--bg);background-attachment:fixed;min-height:100vh}
+a{color:inherit;text-decoration:none}a:hover{color:var(--gruen)}
+header{background:linear-gradient(180deg,#000,#070a08);border-bottom:2px solid var(--gruen);
+box-shadow:0 0 22px rgba(46,230,101,.35);position:sticky;top:0;z-index:5}
+.kopf{max-width:1120px;margin:auto;padding:10px 18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px}
+.logo img{width:50px;height:50px;border-radius:50%;box-shadow:0 0 0 2px rgba(46,230,101,.55),0 0 18px rgba(46,230,101,.45)}
+.logo span{font-family:var(--titel);font-style:italic;font-weight:900;text-transform:uppercase;font-size:21px;letter-spacing:.5px;
+background:linear-gradient(180deg,#fff 0%,#c3c9cf 55%,#f4f6f8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo span em{font-style:italic;color:var(--gruen);-webkit-text-fill-color:var(--gruen);text-shadow:0 0 12px rgba(46,230,101,.6)}
+nav{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+nav a{padding:7px 11px;color:var(--leise);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.6px;border-bottom:2px solid transparent}
+nav a:hover{color:var(--text)}
+nav a.aktiv{color:var(--gold);border-bottom-color:var(--gruen)}
+main{max-width:1120px;margin:auto;padding:24px 18px 50px}
+h1,h2{font-family:var(--titel);font-style:italic;font-weight:900;text-transform:uppercase;letter-spacing:.4px;
+background:linear-gradient(180deg,#fff 0%,#b9c0c7 60%,#eef1f3 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:30px;margin:4px 0 6px}h2{font-size:21px;margin:32px 0 12px}
+h2::after{content:"";display:block;width:70px;height:3px;margin-top:6px;background:var(--gruen);box-shadow:0 0 10px var(--gruen)}
+h3{font-size:15px;margin:0 0 12px;text-transform:uppercase;letter-spacing:.7px;color:var(--gold)}
+.unter{color:var(--leise);margin:0 0 18px}
+.raster{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.karte{background:linear-gradient(160deg,#111613,#0a0d0b);border:1px solid var(--rand);border-radius:14px;padding:16px;overflow:hidden;
+box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.karte.liga{border-top:3px solid var(--liga,#888)}
+.tabwrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{padding:8px 8px;text-align:right;border-bottom:1px solid var(--linie)}
+th{color:var(--gold);font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.6px}
+td.l,th.l{text-align:left}
+tr.auf td{background:var(--auf)}tr.auf td:first-child{box-shadow:inset 3px 0 0 var(--gruen)}
+tr.ab td{background:var(--ab)}tr.ab td:first-child{box-shadow:inset 3px 0 0 var(--rot)}
+td.pkt{font-weight:900;color:var(--gold)}td.platz{color:var(--leise);width:30px;font-weight:700}
+tr:hover td{background:rgba(255,255,255,.025)}
+.form{display:inline-flex;gap:3px}.form i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.form i.s{background:var(--gruen);box-shadow:0 0 6px var(--gruen)}.form i.n{background:var(--rot)}
+.spiel{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--linie)}
+.spiel:last-child{border-bottom:0}.spiel .h{text-align:right}
+.spiel .erg{font-weight:900;min-width:60px;text-align:center;background:#000;border:1px solid var(--rand);
+border-radius:7px;padding:3px 9px;color:var(--gruen);text-shadow:0 0 8px rgba(46,230,101,.45)}
+.spiel .erg.offen{font-weight:600;color:var(--leise);font-size:12.5px;text-shadow:none}
+.meta{color:var(--leise);font-size:12.5px}
+.chip{display:inline-block;font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:99px;text-transform:uppercase;letter-spacing:.4px}
+.chip.liga{background:var(--liga);color:#0a0a0a}
+.reiter{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.zahlen{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:16px 0}
+.zahl{background:linear-gradient(160deg,#111613,#0a0d0b);border:1px solid var(--rand);border-radius:14px;padding:13px 15px}
+.zahl b{display:block;font-family:var(--titel);font-style:italic;font-size:26px;
+background:linear-gradient(180deg,#f6d27e,var(--gold) 50%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.zahl span{color:var(--leise);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.banner{display:block;width:100%;height:auto;border-radius:16px;border:1px solid rgba(46,230,101,.35);
+box-shadow:0 0 30px rgba(46,230,101,.18),0 12px 30px rgba(0,0,0,.6);margin-bottom:18px}
+.held{background:linear-gradient(120deg,#0c100e,#0a0d0b 60%,rgba(46,230,101,.10));border:1px solid var(--rand);
+border-radius:14px;padding:18px 22px;margin-bottom:8px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.held h1{margin:0}
+.knopf{display:inline-block;background:linear-gradient(180deg,var(--gruen),var(--gruen2));color:#03140a;font-weight:900;
+text-transform:uppercase;font-style:italic;letter-spacing:.5px;padding:10px 18px;border-radius:10px;box-shadow:0 0 18px rgba(46,230,101,.45)}
+.knopf:hover{color:#000;filter:brightness(1.12)}
+code{background:#000;border:1px solid var(--rand);color:var(--gruen);padding:1px 6px;border-radius:5px;font-size:13.5px}
+.regeln h2{font-size:17px;margin-top:22px}.regeln li{margin:5px 0}.regeln strong{color:var(--silber)}
+footer{text-align:center;padding:26px 18px 34px;border-top:1px solid var(--linie);color:var(--leise);font-size:12.5px}
+footer .spruch{display:block;font-family:"Segoe Script","Brush Script MT","Lucida Handwriting",cursive;font-size:24px;
+color:var(--silber);margin-bottom:6px}
+footer .spruch::after{content:"";display:block;width:150px;height:2px;margin:4px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.leer{color:var(--leise);font-style:italic}
+svg.verlauf{width:100%;height:130px}
+@media(max-width:640px){header{position:static}.logo span{font-size:17px}.logo img{width:42px;height:42px}h1{font-size:24px}nav a{padding:6px 8px;font-size:12px}}
