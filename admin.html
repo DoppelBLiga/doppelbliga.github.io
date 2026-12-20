@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin · Doppel B Liga</title><meta name="description" content="Doppel B Liga – Online-Dartliga auf Dartsmind: Tabellen, Spielplan, Ergebnisse">
+<meta name="theme-color" content="#050706"><meta property="og:title" content="Doppel B Liga"><meta property="og:image" content="assets/banner.jpg">
+<link rel="icon" href="assets/logo.jpg"><link rel="stylesheet" href="style.css"><meta name="robots" content="noindex,nofollow"></head><body>
+<header><div class="kopf"><a class="logo" href="index.html"><img src="assets/logo.jpg" alt="Logo Doppel B Liga"><span>Doppel B <em>Liga</em></span></a><nav><a href="index.html" class="">Start</a><a href="tabellen.html" class="">Tabellen</a><a href="spielplan.html" class="">Spielplan</a><a href="bestenliste.html" class="">Bestenliste</a><a href="spieler/index.html" class="">Spieler</a><a href="archiv.html" class="">Archiv</a><a href="regeln.html" class="">Regeln</a></nav></div></header>
+<main><style>
+.adm input,.adm select,.adm textarea{background:#000;color:var(--text);border:1px solid var(--rand);border-radius:8px;
+padding:8px 10px;font:inherit;width:100%}
+.adm textarea{min-height:150px;resize:vertical}
+.adm label{display:block;font-size:12px;color:var(--leise);text-transform:uppercase;letter-spacing:.5px;margin:10px 0 4px}
+.adm .felder{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px}
+.adm button{cursor:pointer;border:1px solid var(--rand);background:var(--karte2);color:var(--text);border-radius:8px;
+padding:8px 14px;font:inherit;font-weight:700}
+.adm button:hover{border-color:var(--gruen)}
+.adm button.haupt{background:linear-gradient(180deg,var(--gruen),var(--gruen2));color:#03140a;border:0;text-transform:uppercase}
+.adm button.klein{padding:4px 10px;font-size:12.5px}
+.adm .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}
+.adm .tabs button.aktiv{border-color:var(--gruen);color:var(--gold)}
+.adm .leiste{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.adm .hinweis{padding:10px 14px;border-radius:10px;margin:12px 0;border:1px solid var(--rand);background:var(--karte2)}
+.adm .hinweis.ok{border-color:var(--gruen)}.adm .hinweis.fehler{border-color:var(--rot);color:#ffb4ae}
+.adm .hinweis.warten{border-color:var(--gold)}
+.adm td{vertical-align:middle}.adm tr.gewaehlt td{background:rgba(46,230,101,.08)}
+.adm .filter{display:flex;gap:10px;flex-wrap:wrap}.adm .filter select{width:auto}
+.adm .prot.fehler{color:#ffb4ae}
+[hidden]{display:none!important}
+</style>
+<div class="adm">
+<h1>Admin-Bereich</h1>
+<p class="unter">Notfall-Eingriffe für die Ligaleitung. Discord bleibt die Hauptquelle: Änderungen hier landen über
+GitHub beim Bot, er prüft sie und übernimmt sie innerhalb von ca. 1 Minute (auch in Discord).</p>
+
+<div id="login" class="karte" hidden>
+  <h3>Anmelden</h3>
+  <p class="meta">Mit einem GitHub-Zugangsschlüssel (Token), der <b>Contents: Read and write</b> auf das Liga-Repository hat.
+  Der Token wird nur in diesem Browser gespeichert.</p>
+  <label for="tok">Token</label><input id="tok" type="password" placeholder="github_pat_…" autocomplete="off">
+  <div class="leiste"><button class="haupt" onclick="anmelden(true)">Anmelden</button></div>
+  <p id="loginfehler" class="meta" style="color:#ffb4ae"></p>
+</div>
+
+<div id="app" hidden>
+  <div class="leiste"><span id="wer" class="meta"></span><span class="meta">·</span><span id="stand" class="meta"></span>
+    <button class="klein" onclick="laden()">Neu laden</button><button class="klein" onclick="abmelden()">Abmelden</button></div>
+  <div id="meldung" class="hinweis" hidden></div>
+  <div id="schlange" class="hinweis warten" hidden></div>
+
+  <div id="inhalt">
+  <div class="tabs">
+    <button data-t="start" onclick="reiter('start')">Startseite</button>
+    <button data-t="spieler" onclick="reiter('spieler')">Spieler</button>
+    <button data-t="spiele" onclick="reiter('spiele')">Spiele</button>
+    <button data-t="prot" onclick="reiter('prot')">Protokoll</button>
+  </div>
+
+  <div id="t_start">
+    <div class="karte">
+      <h3>Ankündigung auf der Startseite</h3>
+      <p class="meta">Erscheint oben auf der Startseite. Leerzeile = neuer Absatz, **fett**, *kursiv*, Links werden klickbar.
+      Leer lassen = keine Ankündigung.</p>
+      <textarea id="starttext" oninput="vorschau()" maxlength="2000" placeholder="z. B. Spieltag 3 wird wegen Weihnachten um eine Woche verlängert."></textarea>
+      <div class="leiste"><button class="haupt" onclick="startSpeichern(false)">Speichern</button>
+        <button onclick="startSpeichern(true)">Ankündigung entfernen</button></div>
+    </div>
+    <h2>Vorschau</h2>
+    <div class="karte ankuendigung"><h3>📢 Ankündigung</h3><div id="vorschau"></div></div>
+  </div>
+
+  <div id="t_spieler" hidden>
+    <div id="spform" class="karte" hidden style="margin-bottom:16px">
+      <h3>Spieler bearbeiten: <span id="sp_titel"></span></h3>
+      <div class="felder">
+        <div><label for="sp_name">Anzeigename</label><input id="sp_name" maxlength="40"></div>
+        <div><label for="sp_dm">Dartsmind-Name</label><input id="sp_dm" maxlength="40"></div>
+        <div><label for="sp_avg">Angegebener Average</label><input id="sp_avg" inputmode="decimal"></div>
+        <div><label for="sp_liga">Liga</label><select id="sp_liga"></select></div>
+        <div><label for="sp_status">Status</label><select id="sp_status"></select></div>
+      </div>
+      <p class="meta">Liga-Wechsel setzt auch die Discord-Rollen. Spiele der laufenden Saison bleiben in ihrer Liga.
+      Zum Entfernen eines Spielers bitte <code>/spieler-entfernen</code> in Discord nutzen.</p>
+      <div class="leiste"><button class="haupt" onclick="spielerSpeichern()">Speichern</button>
+        <button onclick="WAHL_SPIELER=null;spielerListe();$('spform').hidden=true">Abbrechen</button></div>
+    </div>
+    <div class="karte tabwrap" id="sptab"></div>
+  </div>
+
+  <div id="t_spiele" hidden>
+    <p id="saisoninfo" class="unter"></p>
+    <div id="mform" class="karte" hidden style="margin-bottom:16px">
+      <h3>Spiel bearbeiten: <span id="m_titel"></span></h3>
+      <p class="meta" id="m_paar"></p>
+      <div class="felder">
+        <div><label for="m_status">Status</label><select id="m_status"></select></div>
+        <div><label for="m_termin">Termin</label><input id="m_termin" type="datetime-local"></div>
+        <div><label for="m_deadline">Deadline</label><input id="m_deadline" type="datetime-local"></div>
+      </div>
+      <div class="felder">
+        <div><label for="m_heim_legs">Legs <span id="l_heim"></span></label><input id="m_heim_legs" inputmode="numeric" oninput="legsGeaendert()"></div>
+        <div><label for="m_gast_legs">Legs <span id="l_gast"></span></label><input id="m_gast_legs" inputmode="numeric" oninput="legsGeaendert()"></div>
+        <div><label for="m_heim_avg">Average Heim</label><input id="m_heim_avg" inputmode="decimal"></div>
+        <div><label for="m_gast_avg">Average Gast</label><input id="m_gast_avg" inputmode="decimal"></div>
+        <div><label for="m_heim_180">180er Heim</label><input id="m_heim_180" inputmode="numeric"></div>
+        <div><label for="m_gast_180">180er Gast</label><input id="m_gast_180" inputmode="numeric"></div>
+        <div><label for="m_heim_hf">Höchstes Finish Heim</label><input id="m_heim_hf" inputmode="numeric"></div>
+        <div><label for="m_gast_hf">Höchstes Finish Gast</label><input id="m_gast_hf" inputmode="numeric"></div>
+      </div>
+      <p class="meta">„bestätigt“ oder „kampflos“ wertet das Spiel sofort (Ergebnis-Kanal, Tabelle, Thread wird geschlossen).
+      „offen“ löscht das Ergebnis und öffnet den Thread wieder. Ein neuer Termin wird im Spiel-Thread angekündigt.</p>
+      <div class="leiste"><button class="haupt" onclick="spielSpeichern()">Speichern</button>
+        <button onclick="WAHL_SPIEL=null;spieleListe();$('mform').hidden=true">Abbrechen</button></div>
+    </div>
+    <div class="filter" id="filter" hidden>
+      <select id="f_liga" onchange="spieleListe()"></select><select id="f_st" onchange="spieleListe()"></select>
+      <select id="f_offen" onchange="spieleListe()"><option value="">Alle Spiele</option>
+        <option value="offen">Nur offene</option><option value="fertig">Nur gewertete</option></select>
+    </div>
+    <div class="karte" id="mtab" style="margin-top:12px"></div>
+  </div>
+
+  <div id="t_prot" hidden>
+    <div class="karte" id="prot"></div>
+  </div>
+  </div>
+</div>
+</div>
+<script>const REPO = "doppelbliga/doppelbliga.github.io";
+
+const API = "https://api.github.com/repos/" + REPO, ZWEIG = "admin";
+let TOKEN = "", LOGIN = "", DATEN = null, WAHL_SPIELER = null, WAHL_SPIEL = null, ABFRAGE = null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const STATUS_TEXT = {offen:"offen", gemeldet:"gemeldet (wartet auf Bestätigung)", bestaetigt:"bestätigt",
+  strittig:"strittig", kampflos:"kampflos", annulliert:"annulliert"};
+const SP_STATUS = {angemeldet:"angemeldet (noch nicht eingeteilt)", aktiv:"aktiv", ausgeschieden:"ausgeschieden"};
+try { TOKEN = localStorage.getItem("dbl_admin_token") || ""; } catch (e) {}
+
+async function gh(methode, pfad, body, roh) {
+  const kopf = {"Authorization": "Bearer " + TOKEN, "X-GitHub-Api-Version": "2022-11-28",
+    "Accept": roh ? "application/vnd.github.raw+json" : "application/vnd.github+json"};
+  if (body) kopf["Content-Type"] = "application/json";
+  return fetch(pfad.startsWith("http") ? pfad : API + pfad,
+    {method: methode, headers: kopf, body: body ? JSON.stringify(body) : undefined, cache: "no-store"});
+}
+function b64(text) {
+  const bytes = new TextEncoder().encode(text); let s = "";
+  for (const b of bytes) s += String.fromCharCode(b);
+  return btoa(s);
+}
+function meldung(text, art) {
+  const el = $("meldung"); el.className = "hinweis " + (art || ""); el.innerHTML = text; el.hidden = !text;
+}
+function ligaName(nr) { const l = (DATEN.ligen || []).find(l => l.nr == nr); return l ? l.name : "–"; }
+
+// ---------- Anmelden ----------
+async function anmelden(neu) {
+  if (neu) TOKEN = $("tok").value.trim();
+  if (!TOKEN) { $("login").hidden = false; return; }
+  $("loginfehler").textContent = "Prüfe …";
+  try {
+    const r = await gh("GET", "");
+    if (r.status === 401) throw new Error("Token ungültig oder abgelaufen.");
+    if (!r.ok) throw new Error("Kein Zugriff auf " + REPO + " (" + r.status + "). Hat der Token Zugriff auf dieses Repository?");
+    const repo = await r.json();
+    if (!repo.permissions || !repo.permissions.push)
+      throw new Error("Der Token darf nur lesen. Er braucht „Contents: Read and write“.");
+    try { const u = await gh("GET", "https://api.github.com/user"); if (u.ok) LOGIN = (await u.json()).login; } catch (e) {}
+    try { localStorage.setItem("dbl_admin_token", TOKEN); } catch (e) {}
+    $("loginfehler").textContent = ""; $("login").hidden = true; $("app").hidden = false;
+    $("wer").textContent = "Angemeldet als " + (LOGIN || "Admin");
+    await laden();
+  } catch (e) {
+    $("loginfehler").textContent = e.message; $("login").hidden = false; $("app").hidden = true;
+  }
+}
+function abmelden() {
+  try { localStorage.removeItem("dbl_admin_token"); } catch (e) {}
+  TOKEN = ""; location.reload();
+}
+
+// ---------- Daten ----------
+async function laden() {
+  const r = await gh("GET", "/contents/daten.json?ref=" + ZWEIG + "&t=" + Date.now(), null, true);
+  if (r.status === 404) {
+    $("inhalt").hidden = true;
+    meldung("Der Bot hat noch keine Daten bereitgestellt. Läuft der Bot mit der neuen Version? " +
+            "Er legt sie spätestens 1 Minute nach dem Start an.", "warten");
+    return;
+  }
+  if (!r.ok) { meldung("Daten konnten nicht geladen werden (" + r.status + ").", "fehler"); return; }
+  DATEN = await r.json();
+  $("inhalt").hidden = false;
+  $("stand").textContent = "Datenstand " + (DATEN.stand || "?");
+  $("starttext").value = DATEN.startseite || "";
+  vorschau();
+  spielerListe(); spieleFilter(); spieleListe(); protokoll();
+  if (WAHL_SPIELER) spielerWaehlen(WAHL_SPIELER, true); else $("spform").hidden = true;
+  if (WAHL_SPIEL) spielWaehlen(WAHL_SPIEL, true); else $("mform").hidden = true;
+  await warteschlange();
+}
+async function warteschlange() {
+  clearTimeout(ABFRAGE);
+  const r = await gh("GET", "/contents/auftraege?ref=" + ZWEIG + "&t=" + Date.now());
+  const n = r.ok ? (await r.json()).filter(d => d.type === "file").length : 0;
+  if (n > 0) {
+    $("schlange").className = "hinweis warten"; $("schlange").hidden = false;
+    $("schlange").textContent = "⏳ " + n + (n === 1 ? " Änderung wartet" : " Änderungen warten") +
+      " auf den Bot (er schaut jede Minute nach). Die Seite aktualisiert sich von selbst.";
+    ABFRAGE = setTimeout(warteschlange, 15000);
+    $("schlange").dataset.offen = "1";
+  } else {
+    const warOffen = $("schlange").dataset.offen === "1";
+    $("schlange").hidden = true; $("schlange").dataset.offen = "";
+    if (warOffen) {
+      await laden();
+      const p = (DATEN.protokoll || [])[0];
+      if (p) meldung((p.ok ? "✅ Übernommen: " : "❌ Abgelehnt: ") + esc(p.text) +
+        (p.ok ? "<br><span class='meta'>Die öffentliche Webseite ist in 1–2 Minuten aktuell.</span>" : ""), p.ok ? "ok" : "fehler");
+    }
+  }
+}
+async function senden(auftrag) {
+  auftrag.von = LOGIN || "Admin"; auftrag.zeit = new Date().toISOString();
+  const name = Date.now() + "-" + Math.random().toString(36).slice(2, 8) + ".json";
+  meldung("Sende …", "warten");
+  const r = await gh("PUT", "/contents/auftraege/" + name, {message: "Admin: " + auftrag.art,
+    content: b64(JSON.stringify(auftrag, null, 1)), branch: ZWEIG});
+  if (!r.ok) {
+    let t = ""; try { t = (await r.json()).message; } catch (e) {}
+    meldung("Senden fehlgeschlagen (" + r.status + ") " + esc(t), "fehler"); return false;
+  }
+  meldung("📨 Gesendet. Der Bot übernimmt die Änderung in ca. 1 Minute.", "ok");
+  $("schlange").dataset.offen = "1";
+  await warteschlange();
+  return true;
+}
+
+// ---------- Startseite ----------
+function vorschau() {
+  const t = $("starttext").value.trim();
+  $("vorschau").innerHTML = t ? t.split(/\n\s*\n/).map(b => "<p>" + b.trim().split("\n").map(z =>
+    esc(z).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>")
+      .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')).join("<br>") + "</p>").join("")
+    : "<p class='leer'>Kein Text – auf der Startseite erscheint keine Ankündigung.</p>";
+}
+function startSpeichern(leeren) {
+  if (leeren) { if (!confirm("Ankündigung von der Startseite entfernen?")) return; $("starttext").value = ""; vorschau(); }
+  const text = $("starttext").value.trim();
+  if (text === (DATEN.startseite || "").trim()) { meldung("Keine Änderung.", ""); return; }
+  senden({art: "startseite", text});
+}
+
+// ---------- Spieler ----------
+function spielerListe() {
+  const rows = DATEN.spieler.map(p => `<tr class="${p.id === WAHL_SPIELER ? "gewaehlt" : ""}">
+    <td class="l"><b>${esc(p.name)}</b></td><td class="l">${esc(p.dartsmind_name)}</td><td>${p.avg_angegeben ?? "–"}</td>
+    <td class="l">${esc(ligaName(p.liga))}</td><td class="l meta">${esc(p.status)}</td>
+    <td><button class="klein" onclick="spielerWaehlen('${p.id}')">Bearbeiten</button></td></tr>`).join("");
+  $("sptab").innerHTML = rows ? `<table><tr><th class="l">Anzeigename</th><th class="l">Dartsmind</th><th>Avg</th>
+    <th class="l">Liga</th><th class="l">Status</th><th></th></tr>${rows}</table>` : "<p class='leer'>Noch keine Spieler.</p>";
+}
+function spielerWaehlen(id, still) {
+  const p = DATEN.spieler.find(p => p.id === id);
+  if (!p) { WAHL_SPIELER = null; $("spform").hidden = true; return; }
+  WAHL_SPIELER = id; spielerListe();
+  $("sp_titel").textContent = p.name;
+  $("sp_name").value = p.name; $("sp_dm").value = p.dartsmind_name; $("sp_avg").value = p.avg_angegeben ?? "";
+  $("sp_liga").innerHTML = "<option value=''>– keine –</option>" +
+    DATEN.ligen.map(l => `<option value="${l.nr}">${esc(l.name)}</option>`).join("");
+  $("sp_liga").value = p.liga ?? "";
+  const st = ["angemeldet", "aktiv"]; if (!st.includes(p.status)) st.push(p.status);
+  $("sp_status").innerHTML = st.map(s => `<option value="${s}" ${s === "ausgeschieden" ? "disabled" : ""}>${SP_STATUS[s] || s}</option>`).join("");
+  $("sp_status").value = p.status;
+  $("spform").hidden = false;
+  if (!still) $("spform").scrollIntoView({behavior: "smooth", block: "start"});
+}
+function spielerSpeichern() {
+  const p = DATEN.spieler.find(p => p.id === WAHL_SPIELER); if (!p) return;
+  const neu = {name: $("sp_name").value.trim(), dartsmind_name: $("sp_dm").value.trim(),
+    avg_angegeben: $("sp_avg").value.trim() === "" ? null : Number($("sp_avg").value.replace(",", ".")),
+    liga: $("sp_liga").value === "" ? null : Number($("sp_liga").value), status: $("sp_status").value};
+  const felder = {}, alt = {};
+  for (const k in neu) if (JSON.stringify(neu[k]) !== JSON.stringify(p[k])) { felder[k] = neu[k]; alt[k] = p[k]; }
+  if (!Object.keys(felder).length) { meldung("Keine Änderung.", ""); return; }
+  senden({art: "spieler", id: p.id, name: p.name, felder, alt});
+}
+
+// ---------- Spiele ----------
+function spieleFilter() {
+  if (!DATEN.saison) { $("saisoninfo").textContent = "Noch keine Saison gestartet."; $("filter").hidden = true; return; }
+  $("saisoninfo").textContent = "Saison " + DATEN.saison.nummer + (DATEN.saison.status === "beendet" ? " (beendet)" : "");
+  $("filter").hidden = false;
+  const fl = $("f_liga").value, fs = $("f_st").value;
+  const ligen = [...new Set(DATEN.spiele.map(m => m.liga))].sort();
+  $("f_liga").innerHTML = "<option value=''>Alle Ligen</option>" + ligen.map(n => `<option value="${n}">${esc(ligaName(n))}</option>`).join("");
+  const st = [...new Set(DATEN.spiele.map(m => m.spieltag))].sort((a, b) => a - b);
+  $("f_st").innerHTML = "<option value=''>Alle Spieltage</option>" + st.map(n => `<option value="${n}">Spieltag ${n}</option>`).join("");
+  $("f_liga").value = fl; $("f_st").value = fs;
+}
+function ergText(m) {
+  if (["bestaetigt", "kampflos", "gemeldet"].includes(m.status) && m.heim_legs != null) return m.heim_legs + ":" + m.gast_legs;
+  return "";
+}
+function spieleListe() {
+  if (!DATEN.saison) { $("mtab").innerHTML = ""; return; }
+  const fl = $("f_liga").value, fs = $("f_st").value, fo = $("f_offen").value;
+  const liste = DATEN.spiele.filter(m => (!fl || m.liga == fl) && (!fs || m.spieltag == fs) &&
+    (!fo || (fo === "offen" ? !["bestaetigt", "kampflos", "annulliert"].includes(m.status) : ["bestaetigt", "kampflos"].includes(m.status))));
+  const rows = liste.map(m => `<tr class="${m.id === WAHL_SPIEL ? "gewaehlt" : ""}"><td class="platz">#${m.id}</td>
+    <td class="l">${esc(ligaName(m.liga))} · ST${m.spieltag}</td><td class="l">${esc(m.heim)} – ${esc(m.gast)}</td>
+    <td><b>${ergText(m)}</b></td><td class="l meta">${esc(STATUS_TEXT[m.status] || m.status)}${m.termin && m.status === "offen" ? " · " + esc(m.termin.replace("T", " ")) : ""}</td>
+    <td><button class="klein" onclick="spielWaehlen(${m.id})">Bearbeiten</button></td></tr>`).join("");
+  $("mtab").innerHTML = rows ? `<div class="tabwrap"><table>${rows}</table></div>` : "<p class='leer'>Keine Spiele für diesen Filter.</p>";
+}
+const M_FELDER = ["status", "heim_legs", "gast_legs", "heim_avg", "gast_avg", "heim_180", "gast_180", "heim_hf", "gast_hf", "termin", "deadline"];
+function spielWaehlen(id, still) {
+  const m = DATEN.spiele.find(m => m.id === id);
+  if (!m) { WAHL_SPIEL = null; $("mform").hidden = true; return; }
+  WAHL_SPIEL = id; spieleListe();
+  const ft = (DATEN.ligen.find(l => l.nr == m.liga) || {}).first_to;
+  $("m_titel").textContent = `#${m.id} · ${ligaName(m.liga)} · Spieltag ${m.spieltag}`;
+  $("m_paar").textContent = `${m.heim} (Heim) – ${m.gast} (Gast)` + (ft ? ` · First to ${ft}` : "");
+  $("l_heim").textContent = m.heim; $("l_gast").textContent = m.gast;
+  $("m_status").innerHTML = Object.entries(STATUS_TEXT).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+  for (const f of M_FELDER) $("m_" + f).value = m[f] ?? "";
+  for (const f of ["heim_180", "gast_180", "heim_hf", "gast_hf"]) if (m[f] === 0) $("m_" + f).value = "";
+  $("mform").hidden = false;
+  if (!still) $("mform").scrollIntoView({behavior: "smooth", block: "start"});
+}
+function wert(f) {
+  const v = $("m_" + f).value.trim();
+  if (f === "status" || f === "termin" || f === "deadline") return v;
+  if (v === "") return ["heim_180", "gast_180", "heim_hf", "gast_hf"].includes(f) ? 0 : null;
+  return Number(v.replace(",", "."));
+}
+function spielSpeichern() {
+  const m = DATEN.spiele.find(m => m.id === WAHL_SPIEL); if (!m) return;
+  const felder = {}, alt = {};
+  for (const f of M_FELDER) {
+    const null0 = ["heim_180", "gast_180", "heim_hf", "gast_hf"].includes(f);
+    const v = wert(f), a = m[f] ?? (f === "termin" ? "" : null0 ? 0 : null);
+    if (JSON.stringify(v) !== JSON.stringify(a)) { felder[f] = v; alt[f] = m[f]; }
+  }
+  if (!Object.keys(felder).length) { meldung("Keine Änderung.", ""); return; }
+  if (felder.status === "offen" && ["bestaetigt", "kampflos"].includes(m.status) &&
+      !confirm("Das Ergebnis wird gelöscht und das Spiel wieder geöffnet. Fortfahren?")) return;
+  senden({art: "spiel", id: m.id, felder, alt});
+}
+function legsGeaendert() {
+  // Ergebnis bei offenem Spiel eingetragen → Status gleich auf "bestätigt" stellen
+  if ($("m_status").value === "offen" && ($("m_heim_legs").value !== "" || $("m_gast_legs").value !== ""))
+    $("m_status").value = "bestaetigt";
+}
+
+// ---------- Protokoll ----------
+function protokoll() {
+  const p = DATEN.protokoll || [];
+  $("prot").innerHTML = p.length ? p.map(e => `<div class="spiel prot ${e.ok ? "" : "fehler"}" style="grid-template-columns:1fr">
+    <div><span class="meta">${esc(e.zeit)} · ${esc(e.von)}</span><br>${e.ok ? "✅" : "❌"} ${esc(e.text)}</div></div>`).join("")
+    : "<p class='leer'>Noch keine Änderungen über den Admin-Bereich.</p>";
+}
+
+// ---------- Reiter ----------
+function reiter(name) {
+  for (const b of document.querySelectorAll(".tabs button")) b.classList.toggle("aktiv", b.dataset.t === name);
+  for (const t of ["start", "spieler", "spiele", "prot"]) $("t_" + t).hidden = t !== name;
+  try { sessionStorage.setItem("dbl_tab", name); } catch (e) {}
+}
+document.addEventListener("DOMContentLoaded", () => {
+  let t = "start"; try { t = sessionStorage.getItem("dbl_tab") || "start"; } catch (e) {}
+  reiter(t);
+  $("tok").addEventListener("keydown", e => { if (e.key === "Enter") anmelden(true); });
+  anmelden(false);
+});
+</script></main>
+<footer><span class="spruch">Every Dart Counts.</span>Doppel B Liga · Online-Dartliga auf Dartsmind · organisiert auf Discord · Stand 20.12.2026 17:52 Uhr</footer>
+</body></html>
