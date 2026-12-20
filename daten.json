@@ -1,0 +1,52 @@
+{
+ "liga_name": "Doppel B Liga",
+ "ligen": [
+  {
+   "nr": 1,
+   "name": "Liga 1",
+   "first_to": 5,
+   "farbe": "#e0b04a"
+  },
+  {
+   "nr": 2,
+   "name": "Liga 2",
+   "first_to": 5,
+   "farbe": "#c9d0d6"
+  },
+  {
+   "nr": 3,
+   "name": "Liga 3",
+   "first_to": 5,
+   "farbe": "#2ee665"
+  },
+  {
+   "nr": 4,
+   "name": "Liga 4",
+   "first_to": 5,
+   "farbe": "#c07a3e"
+  }
+ ],
+ "saison": null,
+ "spieler": [
+  {
+   "id": "7a21c7a7a5",
+   "name": "DasBurn",
+   "dartsmind_name": "DartsBurn",
+   "avg_angegeben": 44.65,
+   "liga": 3,
+   "status": "aktiv"
+  },
+  {
+   "id": "846758fe5c",
+   "name": "DIRKBLN🇩🇪",
+   "dartsmind_name": "DIRKBLN🇩🇪",
+   "avg_angegeben": 47.9,
+   "liga": 3,
+   "status": "aktiv"
+  }
+ ],
+ "spiele": [],
+ "startseite": "",
+ "protokoll": [],
+ "stand": "20.12.2026 17:52"
+}
