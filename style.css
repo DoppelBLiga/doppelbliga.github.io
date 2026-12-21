@@ -1,78 +1,83 @@
 
-:root{--bg:#050706;--karte:#0e1210;--karte2:#151a17;--rand:rgba(46,230,101,.16);--linie:#1d2420;
---text:#eef1f3;--leise:#8f9a94;--gruen:#2ee665;--gruen2:#14a83f;--gold:#e0b04a;--gold2:#a8771f;--silber:#d9dee3;
---rot:#e0453a;--auf:rgba(46,230,101,.10);--ab:rgba(224,69,58,.10);
---titel:"Segoe UI Black","Arial Black","Helvetica Neue",system-ui,sans-serif}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-background:radial-gradient(1100px 500px at 100% 0,rgba(46,230,101,.10),transparent 60%),
-radial-gradient(900px 500px at 0 100%,rgba(46,230,101,.06),transparent 60%),
-repeating-linear-gradient(115deg,rgba(255,255,255,.012) 0 2px,transparent 2px 9px),var(--bg);background-attachment:fixed;min-height:100vh}
+:root{color-scheme:dark;--bg:#04140b;--karte:#0a1a11;--karte2:#10251a;--rand:#1b3a28;--linie:#1b3a28;
+--text:#f1f7f3;--leise:#9db5a6;--gruen:#2ee665;--gruen2:#14a83f;--gold:#f0c24f;--gold2:#a8771f;--silber:#d9dee3;
+--rot:#ef4048;--auf:rgba(46,230,101,.10);--ab:rgba(239,64,72,.10);
+--schrift:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;--titel:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--text);font:16px/1.5 var(--schrift);min-height:100vh;overflow-x:clip;
+background:linear-gradient(115deg,transparent 0 14%,rgba(20,168,63,.10) 14% 27%,transparent 27% 63%,rgba(20,168,63,.07) 63% 72%,transparent 72%) fixed,
+radial-gradient(1200px 700px at 30% 10%,#0b3a1f,transparent 70%) fixed,var(--bg)}
 a{color:inherit;text-decoration:none}a:hover{color:var(--gruen)}
-header{background:linear-gradient(180deg,#000,#070a08);border-bottom:2px solid var(--gruen);
-box-shadow:0 0 22px rgba(46,230,101,.35);position:sticky;top:0;z-index:5}
-.kopf{max-width:1120px;margin:auto;padding:10px 18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:12px}
-.logo img{width:50px;height:50px;border-radius:50%;box-shadow:0 0 0 2px rgba(46,230,101,.55),0 0 18px rgba(46,230,101,.45)}
-.logo span{font-family:var(--titel);font-style:italic;font-weight:900;text-transform:uppercase;font-size:21px;letter-spacing:.5px;
-background:linear-gradient(180deg,#fff 0%,#c3c9cf 55%,#f4f6f8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.logo span em{font-style:italic;color:var(--gruen);-webkit-text-fill-color:var(--gruen);text-shadow:0 0 12px rgba(46,230,101,.6)}
-nav{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
-nav a{padding:7px 11px;color:var(--leise);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.6px;border-bottom:2px solid transparent}
+:focus-visible{outline:3px solid var(--gruen);outline-offset:2px}
+header{background:#020a05;border-bottom:1px solid var(--linie);position:sticky;top:0;z-index:5}
+.kopf{max-width:1360px;margin:auto;padding:0 18px;display:flex;align-items:center;gap:18px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.logo img{width:46px;height:46px;border-radius:50%;filter:drop-shadow(0 0 8px rgba(46,230,101,.45))}
+.logo span{font-family:var(--titel);font-weight:800;font-size:22px;line-height:.9;text-transform:uppercase}
+.logo span em{display:block;font-style:normal;font-size:12px;letter-spacing:.5px;color:var(--gruen)}
+nav{flex:1;display:flex;justify-content:center;gap:2px;align-self:stretch;overflow-x:auto}
+nav a{flex:none;display:flex;align-items:center;padding:0 11px;color:var(--leise);font-weight:600;font-size:17px;border-bottom:3px solid transparent;white-space:nowrap}
 nav a:hover{color:var(--text)}
-nav a.aktiv{color:var(--gold);border-bottom-color:var(--gruen)}
-main{max-width:1120px;margin:auto;padding:24px 18px 50px}
-h1,h2{font-family:var(--titel);font-style:italic;font-weight:900;text-transform:uppercase;letter-spacing:.4px;
-background:linear-gradient(180deg,#fff 0%,#b9c0c7 60%,#eef1f3 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-h1{font-size:30px;margin:4px 0 6px}h2{font-size:21px;margin:32px 0 12px}
-h2::after{content:"";display:block;width:70px;height:3px;margin-top:6px;background:var(--gruen);box-shadow:0 0 10px var(--gruen)}
-h3{font-size:15px;margin:0 0 12px;text-transform:uppercase;letter-spacing:.7px;color:var(--gold)}
+nav a.aktiv{color:var(--text);border-bottom-color:var(--gruen)}
+.mein{background:var(--gruen);color:#03140a;font-weight:700;padding:9px 16px;border-radius:10px;white-space:nowrap}
+.mein:hover{color:#03140a;filter:brightness(1.08)}
+main{max-width:1360px;margin:auto;padding:22px 18px 50px}
+h1,h2,h3{font-family:var(--titel);font-weight:800;text-transform:uppercase;line-height:1}
+h1{font-size:clamp(34px,5vw,48px);font-style:italic;margin:4px 0 8px}
+h2{font-size:30px;margin:30px 0 14px}
+h3{font-size:22px;margin:0 0 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .unter{color:var(--leise);margin:0 0 18px}
-.raster{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
-.karte{background:linear-gradient(160deg,#111613,#0a0d0b);border:1px solid var(--rand);border-radius:14px;padding:16px;overflow:hidden;
-box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.raster{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.karte{background:linear-gradient(180deg,rgba(16,37,26,.92),rgba(10,26,17,.92));border:1px solid var(--rand);border-radius:16px;padding:18px;overflow:hidden}
 .karte.liga{border-top:3px solid var(--liga,#888)}
 .tabwrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}
-th,td{padding:8px 8px;text-align:right;border-bottom:1px solid var(--linie)}
-th{color:var(--gold);font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.6px}
-td.l,th.l{text-align:left}
+th,td{padding:9px 8px;text-align:right;border-bottom:1px solid var(--linie)}
+th{color:var(--leise);font-weight:600;font-size:14px}
+td.l,th.l{text-align:left}td.l{font-weight:600}
 tr.auf td{background:var(--auf)}tr.auf td:first-child{box-shadow:inset 3px 0 0 var(--gruen)}
 tr.ab td{background:var(--ab)}tr.ab td:first-child{box-shadow:inset 3px 0 0 var(--rot)}
-td.pkt{font-weight:900;color:var(--gold)}td.platz{color:var(--leise);width:30px;font-weight:700}
+td.pkt{font-family:var(--titel);font-weight:800;font-size:20px;color:var(--text)}td.platz{font-family:var(--titel);color:var(--leise);width:30px;font-weight:800;font-size:18px}
 tr:hover td{background:rgba(255,255,255,.025)}
-.form{display:inline-flex;gap:3px}.form i{width:9px;height:9px;border-radius:50%;display:inline-block}
-.form i.s{background:var(--gruen);box-shadow:0 0 6px var(--gruen)}.form i.n{background:var(--rot)}
-.spiel{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--linie)}
+.form{display:inline-flex;gap:3px}.form i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.form i.s{background:var(--gruen)}.form i.n{background:var(--rot)}
+.spiel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--linie)}
 .spiel:last-child{border-bottom:0}.spiel .h{text-align:right}
-.spiel .erg{font-weight:900;min-width:60px;text-align:center;background:#000;border:1px solid var(--rand);
-border-radius:7px;padding:3px 9px;color:var(--gruen);text-shadow:0 0 8px rgba(46,230,101,.45)}
-.spiel .erg.offen{font-weight:600;color:var(--leise);font-size:12.5px;text-shadow:none}
-.meta{color:var(--leise);font-size:12.5px}
-.chip{display:inline-block;font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:99px;text-transform:uppercase;letter-spacing:.4px}
-.chip.liga{background:var(--liga);color:#0a0a0a}
+.spiel .erg{font-family:var(--titel);font-weight:800;font-size:22px;min-width:64px;text-align:center;background:var(--karte2);border:1px solid var(--rand);
+border-radius:10px;padding:2px 10px;color:var(--gruen)}
+.spiel .erg.offen{font-family:var(--schrift);font-weight:600;color:var(--leise);font-size:14px}
+.meta{color:var(--leise);font-size:14px;font-weight:500;text-transform:none;font-family:var(--schrift)}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;font-family:var(--schrift);text-transform:none}
+.chip.liga{background:transparent;border:1px solid var(--liga);color:var(--liga)}
 .reiter{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
-.zahlen{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:16px 0}
-.zahl{background:linear-gradient(160deg,#111613,#0a0d0b);border:1px solid var(--rand);border-radius:14px;padding:13px 15px}
-.zahl b{display:block;font-family:var(--titel);font-style:italic;font-size:26px;
-background:linear-gradient(180deg,#f6d27e,var(--gold) 50%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.zahl span{color:var(--leise);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
-.banner{display:block;width:100%;height:auto;border-radius:16px;border:1px solid rgba(46,230,101,.35);
-box-shadow:0 0 30px rgba(46,230,101,.18),0 12px 30px rgba(0,0,0,.6);margin-bottom:18px}
-.held{background:linear-gradient(120deg,#0c100e,#0a0d0b 60%,rgba(46,230,101,.10));border:1px solid var(--rand);
-border-radius:14px;padding:18px 22px;margin-bottom:8px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
-.held h1{margin:0}
-.knopf{display:inline-block;background:linear-gradient(180deg,var(--gruen),var(--gruen2));color:#03140a;font-weight:900;
-text-transform:uppercase;font-style:italic;letter-spacing:.5px;padding:10px 18px;border-radius:10px;box-shadow:0 0 18px rgba(46,230,101,.45)}
-.knopf:hover{color:#000;filter:brightness(1.12)}
-code{background:#000;border:1px solid var(--rand);color:var(--gruen);padding:1px 6px;border-radius:5px;font-size:13.5px}
-.regeln h2{font-size:17px;margin-top:22px}.regeln li{margin:5px 0}.regeln strong{color:var(--silber)}
-footer{text-align:center;padding:26px 18px 34px;border-top:1px solid var(--linie);color:var(--leise);font-size:12.5px}
-footer .spruch{display:block;font-family:"Segoe Script","Brush Script MT","Lucida Handwriting",cursive;font-size:24px;
-color:var(--silber);margin-bottom:6px}
-footer .spruch::after{content:"";display:block;width:150px;height:2px;margin:4px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-.leer{color:var(--leise);font-style:italic}
+.zahlen{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;margin:0 0 18px;background:var(--rand);border:1px solid var(--rand);border-radius:16px;overflow:hidden}
+.zahl{background:var(--karte);padding:14px 16px}
+.zahl b{display:block;font-family:var(--titel);font-size:36px;line-height:1;font-weight:800}
+.zahl span{color:var(--leise);font-size:14px;font-weight:600}
+.banner{display:block;width:100%;height:auto;max-height:340px;object-fit:cover;border-radius:16px 16px 0 0;border:1px solid var(--rand);border-bottom:0}
+.held{background:linear-gradient(180deg,rgba(16,37,26,.95),rgba(10,26,17,.95));border:2px solid var(--rand);border-radius:16px;
+padding:18px 22px;margin-bottom:18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.banner+.held{border-radius:0 0 16px 16px;border-top:0}
+.held h1{margin:0}.held .unter{margin:6px 0 0}
+.kacheln{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 18px}
+.kachel{position:relative;overflow:hidden;border-radius:16px;min-height:220px;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;
+background:linear-gradient(100deg,rgba(6,80,34,.97) 0%,rgba(10,122,51,.85) 42%,rgba(10,122,51,.15) 75%),url(assets/banner.jpg) 100% 55%/auto 230% no-repeat,#075a26}
+.kachel.zwei{background:linear-gradient(135deg,#0d6e5a 0%,#0a8a52 40%,#12b85a 100%)}
+.kachel h3{font-size:clamp(34px,4vw,46px);font-style:italic;margin:0;position:relative}
+.kachel p{margin:6px 0 0;position:relative;font-size:17px;max-width:34ch}
+.kachel .pille{position:absolute;left:16px;top:16px;font-size:14px;font-weight:700;padding:4px 12px;border-radius:99px;background:rgba(0,0,0,.55)}
+.kachel:hover{color:var(--text)}.kachel:hover h3{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+@media(max-width:700px){.kacheln{grid-template-columns:minmax(0,1fr)}.kachel{min-height:190px;padding-top:58px}}
+.knopf{display:inline-flex;align-items:center;min-height:46px;background:var(--gruen);color:#03140a;font-weight:700;padding:10px 18px;border-radius:12px}
+.knopf:hover{color:#03140a;filter:brightness(1.08)}
+code{background:#020a05;border:1px solid var(--rand);color:var(--gruen);padding:1px 6px;border-radius:6px;font-size:14px}
+.regeln{max-width:820px}.regeln h2{font-size:24px;margin-top:26px}.regeln li{margin:5px 0}.regeln strong{color:var(--silber)}
+footer{text-align:center;padding:26px 18px 34px;border-top:1px solid var(--linie);color:var(--leise);font-size:14px;background:#020a05}
+footer .spruch{display:block;font-family:var(--titel);font-style:italic;font-weight:800;font-size:26px;text-transform:uppercase;color:var(--text);margin-bottom:4px}
+.leer{color:var(--leise)}
 svg.verlauf{width:100%;height:130px}
-.ankuendigung{border-left:3px solid var(--gold);margin:0 0 16px}.ankuendigung p{margin:0 0 8px}
+.ankuendigung{border-left:3px solid var(--gold);margin:0 0 18px}.ankuendigung p{margin:0 0 8px}
 .ankuendigung p:last-child{margin:0}.ankuendigung a{color:var(--gruen);text-decoration:underline}
-@media(max-width:640px){header{position:static}.logo span{font-size:17px}.logo img{width:42px;height:42px}h1{font-size:24px}nav a{padding:6px 8px;font-size:12px}}
+@media(max-width:820px){header{position:static}.kopf{flex-wrap:wrap;padding-top:8px;gap:8px}nav{order:3;flex-basis:100%;justify-content:flex-start;min-height:46px}
+nav a{font-size:16px;padding:0 9px}.mein{margin-left:auto}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
