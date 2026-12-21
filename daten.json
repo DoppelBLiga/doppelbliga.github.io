@@ -47,7 +47,7 @@
   {
    "id": "39b8c25453",
    "name": "Wall E",
-   "dartsmind_name": "wall_e",
+   "dartsmind_name": "wall e",
    "avg_angegeben": 49.0,
    "liga": 3,
    "status": "aktiv"
@@ -55,7 +55,38 @@
  ],
  "spiele": [],
  "startseite": "",
- "protokoll": [],
+ "protokoll": [
+  {
+   "zeit": "21.12.2026 22:07",
+   "von": "DasBurn",
+   "ok": false,
+   "text": "Die Daten wurden inzwischen geändert (z. B. in Discord). Bitte die Admin-Seite neu laden und die Änderung nochmal eintragen."
+  },
+  {
+   "zeit": "21.12.2026 22:06",
+   "von": "DasBurn",
+   "ok": false,
+   "text": "Die Daten wurden inzwischen geändert (z. B. in Discord). Bitte die Admin-Seite neu laden und die Änderung nochmal eintragen."
+  },
+  {
+   "zeit": "21.12.2026 22:06",
+   "von": "DasBurn",
+   "ok": false,
+   "text": "Die Daten wurden inzwischen geändert (z. B. in Discord). Bitte die Admin-Seite neu laden und die Änderung nochmal eintragen."
+  },
+  {
+   "zeit": "21.12.2026 22:06",
+   "von": "DasBurn",
+   "ok": false,
+   "text": "Die Daten wurden inzwischen geändert (z. B. in Discord). Bitte die Admin-Seite neu laden und die Änderung nochmal eintragen."
+  },
+  {
+   "zeit": "21.12.2026 22:06",
+   "von": "DasBurn",
+   "ok": true,
+   "text": "Spieler Wall E: Dartsmind wall_e → wall e"
+  }
+ ],
  "statistik": {},
  "vorschlaege": {},
  "saisonende": null,
@@ -108,5 +139,5 @@
    "erstellt": "2026-12-21 21:55"
   }
  ],
- "stand": "21.12.2026 22:01"
+ "stand": "21.12.2026 22:07"
 }
