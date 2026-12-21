@@ -43,10 +43,18 @@
    "avg_angegeben": 47.9,
    "liga": 3,
    "status": "aktiv"
+  },
+  {
+   "id": "39b8c25453",
+   "name": "Wall E",
+   "dartsmind_name": "wall_e",
+   "avg_angegeben": 49.0,
+   "liga": null,
+   "status": "angemeldet"
   }
  ],
  "spiele": [],
  "startseite": "",
  "protokoll": [],
- "stand": "20.12.2026 17:52"
+ "stand": "21.12.2026 09:18"
 }
