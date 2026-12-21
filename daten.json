@@ -66,17 +66,17 @@
  "ranking": [
   {
    "name": "DIRKBLN🇩🇪",
-   "elo": 1016,
-   "spiele": 1,
-   "siege": 1,
+   "elo": 1030,
+   "spiele": 2,
+   "siege": 2,
    "niederlagen": 0
   },
   {
    "name": "DasBurn",
-   "elo": 984,
-   "spiele": 1,
+   "elo": 970,
+   "spiele": 2,
    "siege": 0,
-   "niederlagen": 1
+   "niederlagen": 2
   }
  ],
  "ranking_spiele": [
@@ -84,9 +84,9 @@
    "id": 2,
    "heim": "DIRKBLN🇩🇪",
    "gast": "DasBurn",
-   "status": "offen",
-   "heim_legs": null,
-   "gast_legs": null,
+   "status": "bestaetigt",
+   "heim_legs": 3,
+   "gast_legs": 1,
    "erstellt": "2026-12-21 21:57"
   },
   {
@@ -99,5 +99,5 @@
    "erstellt": "2026-12-21 21:55"
   }
  ],
- "stand": "21.12.2026 21:57"
+ "stand": "21.12.2026 21:58"
 }
