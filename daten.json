@@ -81,6 +81,15 @@
  ],
  "ranking_spiele": [
   {
+   "id": 3,
+   "heim": "DIRKBLN🇩🇪",
+   "gast": "DasBurn",
+   "status": "offen",
+   "heim_legs": null,
+   "gast_legs": null,
+   "erstellt": "2026-12-21 22:00"
+  },
+  {
    "id": 2,
    "heim": "DIRKBLN🇩🇪",
    "gast": "DasBurn",
@@ -99,5 +108,5 @@
    "erstellt": "2026-12-21 21:55"
   }
  ],
- "stand": "21.12.2026 21:58"
+ "stand": "21.12.2026 22:00"
 }
