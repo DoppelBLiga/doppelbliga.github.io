@@ -8,13 +8,13 @@
 <ol>
 <li>Gespielt wird online über <strong>Dartsmind</strong> mit eingeschalteter Kamera. Organisiert wird alles über diesen Discord-Server.</li>
 <li>Jeder Spieler braucht ein eigenes Board, ein Gerät mit Kamera (geladen oder am Strom) und die Dartsmind-Version, mit der Online-Spiele gegen Freunde möglich sind.</li>
-<li>Jeder Spieler muss vor Spielbeginn <strong>genug Dartsmind-Coins für ein Spiel über die volle Länge</strong> haben. Hat ein Spieler nicht genug Coins, entscheidet <strong>sein Gegner</strong>: Entweder wird das Spiel trotzdem angetreten, oder es wird für den Spieler ohne ausreichende Coins <strong>als verloren gewertet</strong> (kampflos, über ⚠️ Ligaleitung rufen im Spiel-Thread).</li>
+<li>Jeder Spieler muss vor Spielbeginn <strong>genug Dartsmind-Coins für ein Spiel über die volle Länge</strong> haben. Hat ein Spieler nicht genug Coins, entscheidet <strong>sein Gegner</strong>: Entweder wird das Spiel trotzdem gespielt, oder es wird für den Spieler ohne ausreichende Coins <strong>als verloren gewertet</strong>. Dafür drückt der Gegner im Spiel-Thread den Knopf <strong>⚠️ Ligaleitung rufen</strong> (siehe §3).</li>
 <li>Fairplay steht über allem. Die Entscheidungen der <strong>Ligaleitung</strong> sind endgültig.</li>
 </ol>
 <h2>§2 Anmeldung und Einteilung</h2>
 <ol>
-<li>Anmeldung mit <code>/anmelden</code> in #anmeldung, dazu ein Screenshot der Dartsmind-Statistik.</li>
-<li>Die Einteilung erfolgt nach dem 3-Dart-Average der <strong>letzten 100 Spiele</strong> (501) in Dartsmind:</li>
+<li>Tippe im Kanal #anmeldung den Befehl <strong><code>/anmelden</code></strong> ein und fülle die zwei Felder aus: <strong>dartsmind_name</strong> (dein Name in Dartsmind) und <strong>average</strong> (dein 3-Dart-Average der <strong>letzten 100 Spiele</strong> in Dartsmind, 501). Poste danach einen Screenshot deiner Dartsmind-Statistik in denselben Kanal.</li>
+<li>Die Ligaleitung teilt dich nach diesem Average ein:</li>
 </ol>
 <ul>
 <li><strong>Liga 1</strong> – Average ab 60</li>
@@ -23,64 +23,86 @@
 <li><strong>Liga 4</strong> – Average unter 40</li>
 </ul>
 <ol>
-<li>Wer seinen Average absichtlich zu niedrig angibt („Sandbagging“), wird hochgestuft. Liegt der Liga-Average eines Spielers nach der Saison mehr als <strong>5 Punkte</strong> über der Obergrenze seiner Liga, steigt er zusätzlich auf.</li>
+<li>Wer seinen Average absichtlich zu niedrig angibt („Sandbagging“), wird von der Ligaleitung hochgestuft.</li>
+<li>Dartsmind-Name oder Average falsch eingegeben? Einfach <strong><code>/anmelden</code></strong> nochmal ausführen, deine Angaben werden überschrieben.</li>
 </ol>
-<h2>§3 Spielmodus</h2>
+<h2>§3 So bedienst du den Bot</h2>
+<p>Es gibt zwei Arten, den Bot zu bedienen: <strong>Befehle</strong>, die du selbst eintippst, und <strong>Knöpfe</strong>, die der Bot in deine Spiel-Threads postet.</p>
+<p><strong>Befehle</strong> – in ein beliebiges Textfeld <code>/</code> tippen, den Befehl aus der Liste wählen und mit Enter abschicken. Die Antwort siehst nur du.</p>
+<ul>
+<li><strong><code>/anmelden</code></strong> – zur Liga anmelden oder deine Angaben ändern (§2)</li>
+<li><strong><code>/meine-spiele</code></strong> – deine Spiele dieser Saison mit Gegner, Termin, Ergebnis und Link zum Spiel-Thread</li>
+<li><strong><code>/tabelle</code></strong> – Tabelle deiner Liga (andere Liga: im Feld <em>liga</em> auswählen)</li>
+<li><strong><code>/spielplan</code></strong> – Spielplan deiner Liga (im Feld <em>spieltag</em> geht auch ein bestimmter Spieltag)</li>
+<li><strong><code>/statistik</code></strong> – deine Statistik über alle Saisons (im Feld <em>spieler</em> auch für andere)</li>
+<li><strong><code>/webseite</code></strong> – Link zur Liga-Webseite</li>
+</ul>
+<p><strong>Knöpfe im Spiel-Thread</strong> – Für jedes Spiel öffnet der Bot einen eigenen Thread im Spiele-Kanal deiner Liga, sobald der Spieltag freigegeben ist. Ganz oben im Thread steht eine angeheftete Nachricht des Bots mit drei Knöpfen:</p>
+<ul>
+<li><strong>📅 Termin vorschlagen</strong> – öffnet ein Fenster für Datum und Uhrzeit (§6)</li>
+<li><strong>🎯 Ergebnis melden</strong> – öffnet ein Fenster für die Legs (§8)</li>
+<li><strong>⚠️ Ligaleitung rufen</strong> – holt die Ligaleitung in den Thread, z. B. bei Nichtantritt oder Streit</li>
+</ul>
+<p>Auf Termin- und Ergebnismeldungen antwortet der Bot mit weiteren Knöpfen (<strong>✅ Passt / ❌ Passt nicht</strong>, <strong>✅ Bestätigen / ✋ Einspruch</strong>). Die Knöpfe funktionieren nur für die beiden Spieler des Spiels.</p>
+<h2>§4 Spielmodus</h2>
 <ol>
 <li><strong>501 Single-In / Double-Out</strong>, <strong>First to 5 Legs</strong> in allen Ligen (kein Unentschieden).</li>
 <li>Vor dem ersten Leg wird ausgebullt, wer den Anwurf hat. Danach wechselt der Anwurf jedes Leg.</li>
-<li>Der <strong>Heimspieler</strong> (im Spiel-Thread zuerst genannt) erstellt das Spiel in Dartsmind und schickt die Einladung.</li>
+<li>Der <strong>Heimspieler</strong> (im Spiel-Thread als 🏠 Heim genannt) erstellt das Spiel in Dartsmind und schickt die Einladung.</li>
 </ol>
-<h2>§4 Saison und Spieltage</h2>
+<h2>§5 Saison und Spieltage</h2>
 <ol>
 <li>Eine Saison ist eine Runde „Jeder gegen Jeden“ innerhalb der Liga (optional mit Rückrunde).</li>
-<li>Ein Spieltag dauert <strong>7 Tage</strong> (Montag 00:00 bis Sonntag 23:59). Der nächste Spieltag darf schon vorgezogen werden.</li>
+<li>Ein Spieltag dauert <strong>7 Tage</strong> (Montag 00:00 bis Sonntag 23:59). Der nächste Spieltag wird schon vorher freigegeben und darf vorgezogen werden.</li>
 <li>Wer nicht bis zur Deadline spielen kann, darf das Spiel innerhalb von <strong>14 Tagen</strong> nachholen. Danach entscheidet die Ligaleitung (in der Regel kampflos gegen den Spieler, der den Termin verhindert hat).</li>
 </ol>
-<h2>§5 Terminfindung</h2>
+<h2>§6 Terminfindung</h2>
 <ol>
-<li>Für jedes Spiel öffnet der Bot einen <strong>Thread</strong> im Spiele-Kanal der Liga. Nur dort werden Termine ausgemacht, damit die Ligaleitung im Streitfall alles nachlesen kann.</li>
-<li>Der Heimspieler schlägt innerhalb von <strong>48 Stunden</strong> nach Freigabe über den Knopf <strong>📅 Termin vorschlagen</strong> einen Termin vor. Der Gast bestätigt oder lehnt innerhalb von 48 Stunden ab und schlägt dann selbst einen Termin vor.</li>
+<li>Termine werden nur im Spiel-Thread ausgemacht, damit die Ligaleitung im Streitfall alles nachlesen kann.</li>
+<li>Der <strong>Heimspieler</strong> drückt innerhalb von <strong>48 Stunden</strong> nach Freigabe auf <strong>📅 Termin vorschlagen</strong> und trägt Datum (z. B. <code>20.12.</code>, <code>heute</code> oder <code>morgen</code>) und Uhrzeit (z. B. <code>20:00</code>) ein.</li>
+<li>Der <strong>Gast</strong> antwortet innerhalb von 48 Stunden mit <strong>✅ Passt</strong> oder <strong>❌ Passt nicht</strong>. Bei ❌ schlägt er selbst über <strong>📅 Termin vorschlagen</strong> einen neuen Termin vor. Wer seinen eigenen Vorschlag zurückziehen will, drückt darunter auf ❌.</li>
 <li>Wer gar nicht reagiert, riskiert eine kampflose Niederlage.</li>
-<li>Der Bot erinnert beide Spieler <strong>30 Minuten</strong> vor dem Termin.</li>
+<li>Steht der Termin, erinnert der Bot beide Spieler <strong>30 Minuten</strong> vorher im Thread.</li>
 </ol>
-<h2>§6 Spielablauf</h2>
+<h2>§7 Spielablauf</h2>
 <ol>
 <li>Beide Kameras müssen vor dem Start das ganze Board zeigen. Beide müssen mit dem Kamerawinkel des anderen einverstanden sein.</li>
 <li>Score vor dem Herausziehen der Darts prüfen. Falsch erkannte Würfe sofort korrigieren und dem Gegner zeigen.</li>
-<li>Bounce-Outs und Fallen gelassene Darts werden nicht wiederholt.</li>
+<li>Bounce-Outs und fallen gelassene Darts werden nicht wiederholt.</li>
 <li>Verbindungsabbruch: Das laufende Leg wird neu begonnen, bereits beendete Legs bleiben. Klappt es nach 15 Minuten nicht, wird das Spiel neu terminiert.</li>
 <li>Mikrofon nur, wenn beide einverstanden sind.</li>
 </ol>
-<h2>§7 Ergebnismeldung</h2>
+<h2>§8 Ergebnismeldung</h2>
 <ol>
-<li>Der <strong>Sieger</strong> meldet das Ergebnis direkt nach dem Spiel im Thread mit <strong>🎯 Ergebnis melden</strong> (Legs, eigener Average, 180er, Highfinish). Bitte einen Screenshot der Dartsmind-Zusammenfassung in den Thread posten.</li>
-<li>Der Gegner <strong>bestätigt</strong> mit ✅ (und trägt dabei seinen Average ein) oder legt <strong>Einspruch</strong> ein. Ohne Reaktion gilt das Ergebnis nach <strong>24 Stunden</strong> als bestätigt.</li>
+<li>Direkt nach dem Spiel drückt der <strong>Sieger</strong> im Spiel-Thread auf <strong>🎯 Ergebnis melden</strong> und trägt nur das <strong>Ergebnis</strong> ein: seine gewonnenen Legs und die Legs des Gegners (z. B. 5 und 3). Danach postet er einen Screenshot der Dartsmind-Zusammenfassung in den Thread.</li>
+<li>Der <strong>Gegner</strong> drückt unter der Meldung auf <strong>✅ Bestätigen</strong>, wenn das Ergebnis stimmt, oder auf <strong>✋ Einspruch</strong>, wenn nicht. Ohne Reaktion gilt das Ergebnis nach <strong>24 Stunden</strong> automatisch als bestätigt.</li>
+<li>Vertippt? Wer gemeldet hat, kann mit <strong>✋ Einspruch</strong> unter seiner eigenen Meldung die Meldung zurückziehen und neu melden, solange der Gegner noch nicht bestätigt hat.</li>
 <li>Bei Einspruch entscheidet die Ligaleitung anhand von Screenshot und Thread.</li>
+<li>Nach der Bestätigung erscheint das Ergebnis im Ergebnis-Kanal, die Tabelle aktualisiert sich und der Thread wird geschlossen.</li>
 </ol>
-<h2>§8 Tabelle</h2>
+<h2>§9 Tabelle</h2>
 <ol>
 <li>Sieg = <strong>2 Punkte</strong>, Niederlage = 0 Punkte.</li>
-<li>Bei Punktgleichheit entscheidet: Leg-Differenz → mehr gewonnene Legs → direkter Vergleich → Average.</li>
-<li>Die Tabelle wird nach jedem bestätigten Ergebnis automatisch aktualisiert.</li>
+<li>Bei Punktgleichheit entscheidet: Leg-Differenz → mehr gewonnene Legs → direkter Vergleich.</li>
+<li>Die Tabelle wird nach jedem bestätigten Ergebnis automatisch aktualisiert (<code>/tabelle</code> oder auf der Webseite).</li>
 </ol>
-<h2>§9 Auf- und Abstieg</h2>
-<p>Nach jeder Saison steigen die <strong>besten 2</strong> jeder Liga auf und die <strong>letzten 2</strong> ab (▲ / ▼ in der Tabelle). Dazu kommt die Average-Regel aus §2.3.</p>
-<h2>§10 Nichtantritt und Verspätung</h2>
+<h2>§10 Auf- und Abstieg</h2>
+<p>Nach jeder Saison steigen die <strong>besten 2</strong> jeder Liga auf und die <strong>letzten 2</strong> ab (▲ / ▼ in der Tabelle).</p>
+<h2>§11 Nichtantritt und Verspätung</h2>
 <ol>
-<li>Wartezeit am vereinbarten Termin: <strong>15 Minuten</strong>. Danach kann der anwesende Spieler über <strong>⚠️ Ligaleitung rufen</strong> den Sieg beantragen (Screenshot vom Thread / Dartsmind).</li>
-<li>Kampflose Siege werden mit 5:0 Legs gewertet, zählen aber nicht für den Average.</li>
+<li>Wartezeit am vereinbarten Termin: <strong>15 Minuten</strong>. Danach drückt der anwesende Spieler im Spiel-Thread auf <strong>⚠️ Ligaleitung rufen</strong> und postet einen Screenshot (Thread oder Dartsmind) als Nachweis.</li>
+<li>Kampflose Siege werden mit 5:0 Legs gewertet.</li>
 <li>Wer zweimal in einer Saison nicht antritt, kann aus der Liga genommen werden.</li>
 </ol>
-<h2>§11 Ausscheiden während der Saison</h2>
+<h2>§12 Ausscheiden während der Saison</h2>
 <ol>
 <li>Hat ein Spieler <strong>weniger als die Hälfte</strong> seiner Spiele bestritten, werden alle seine Spiele aus der Wertung genommen.</li>
 <li>Hat er die Hälfte oder mehr gespielt, bleiben seine Ergebnisse stehen und die restlichen Spiele werden für die Gegner kampflos gewertet.</li>
 </ol>
-<h2>§12 Fairplay und Verhalten</h2>
+<h2>§13 Fairplay und Verhalten</h2>
 <p>Respektvoller Umgang, kein Beleidigen, kein Schummeln (z. B. Score manipulieren, Kamera verdecken). Verstöße führen je nach Schwere zu Verwarnung, Punktabzug oder Ausschluss.</p>
-<h2>§13 Ligaleitung</h2>
-<p>Fragen, Probleme, Streitfälle: Knopf <strong>⚠️ Ligaleitung rufen</strong> im Spiel-Thread oder eine Nachricht an die Rolle @Ligaleitung.</p>
+<h2>§14 Ligaleitung</h2>
+<p>Fragen, Probleme, Streitfälle: im Spiel-Thread auf <strong>⚠️ Ligaleitung rufen</strong> drücken oder eine Nachricht an die Rolle @Ligaleitung schreiben.</p>
 <p><em>Good Darts und viel Spaß! 🎯</em></p></div></main>
-<footer><span class="spruch">Every Dart Counts.</span>Doppel B Liga · Online-Dartliga auf Dartsmind · organisiert auf Discord · Stand 21.12.2026 13:12 Uhr</footer>
+<footer><span class="spruch">Every Dart Counts.</span>Doppel B Liga · Online-Dartliga auf Dartsmind · organisiert auf Discord · Stand 21.12.2026 13:57 Uhr</footer>
 </body></html>
