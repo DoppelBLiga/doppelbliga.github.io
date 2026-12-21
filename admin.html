@@ -100,6 +100,13 @@ Er prüft es und übernimmt es innerhalb von ca. 1 Minute, auch in Discord. Daf�
     </div>
 
     <div class="bgruppe">Saison</div>
+    <div class="karte" style="margin-bottom:14px"><h3>Staffeln einteilen</h3><span class="cmd">/staffel</span>
+      <p class="meta">Hat eine Liga mehr als <b id="b_stf_max">10</b> Spieler, muss sie vor dem Saisonstart in Staffeln (z. B. 3a, 3b) geteilt
+      werden. Jede Staffel spielt ihre eigene Tabelle, Auf- und Abstieg gelten pro Staffel. Nach dem Saisonende werden die Staffeln
+      gelöscht und neu eingeteilt. „Vorschlag“ verteilt ausgeglichen nach Average (stärkster in a, zweiter in b … und zurück).</p>
+      <div id="b_stf"></div>
+      <div class="leiste"><button class="haupt" onclick="bStaffelnSpeichern()">Staffeln speichern</button>
+        <button onclick="befehleRendern()">Änderungen verwerfen</button></div></div>
     <p id="b_saison" class="meta"></p>
     <div class="bgrid">
       <div class="karte bkarte"><h3>Saison starten</h3><span class="cmd">/saison-starten</span>
@@ -303,6 +310,8 @@ function meldung(text, art) {
   const el = $("meldung"); el.className = "hinweis " + (art || ""); el.innerHTML = text; el.hidden = !text;
 }
 function ligaName(nr) { const l = (DATEN.ligen || []).find(l => l.nr == nr); return l ? l.name : "–"; }
+function ligaLabel(nr, st) { return ligaName(nr) + (nr && st ? st : ""); }
+function spStaffel(p) { return (DATEN.staffeln || {})[p.id] || ""; }
 
 // ---------- Anmelden ----------
 async function anmelden(neu) {
@@ -406,7 +415,7 @@ function startSpeichern(leeren) {
 function spielerListe() {
   const rows = DATEN.spieler.map(p => `<tr class="${p.id === WAHL_SPIELER ? "gewaehlt" : ""}">
     <td class="l"><b>${esc(p.name)}</b></td><td class="l">${esc(p.dartsmind_name)}</td><td>${p.avg_angegeben ?? "–"}</td>
-    <td class="l">${esc(ligaName(p.liga))}</td><td class="l meta">${esc(p.status)}</td>
+    <td class="l">${esc(ligaLabel(p.liga, spStaffel(p)))}</td><td class="l meta">${esc(p.status)}</td>
     <td><button class="klein" onclick="spielerWaehlen('${p.id}')">Bearbeiten</button></td></tr>`).join("");
   $("sptab").innerHTML = rows ? `<table><tr><th class="l">Anzeigename</th><th class="l">Dartsmind</th><th>Avg</th>
     <th class="l">Liga</th><th class="l">Status</th><th></th></tr>${rows}</table>` : "<p class='leer'>Noch keine Spieler.</p>";
@@ -459,7 +468,7 @@ function spieleListe() {
   const liste = DATEN.spiele.filter(m => (!fl || m.liga == fl) && (!fs || m.spieltag == fs) &&
     (!fo || (fo === "offen" ? !["bestaetigt", "kampflos", "annulliert"].includes(m.status) : ["bestaetigt", "kampflos"].includes(m.status))));
   const rows = liste.map(m => `<tr class="${m.id === WAHL_SPIEL ? "gewaehlt" : ""}"><td class="platz">#${m.id}</td>
-    <td class="l">${esc(ligaName(m.liga))} · ST${m.spieltag}</td><td class="l">${esc(m.heim)} – ${esc(m.gast)}</td>
+    <td class="l">${esc(ligaLabel(m.liga, m.staffel))} · ST${m.spieltag}</td><td class="l">${esc(m.heim)} – ${esc(m.gast)}</td>
     <td><b>${ergText(m)}</b></td><td class="l meta">${esc(STATUS_TEXT[m.status] || m.status)}${m.termin && m.status === "offen" ? " · " + esc(m.termin.replace("T", " ")) : ""}</td>
     <td><button class="klein" onclick="spielWaehlen(${m.id})">Bearbeiten</button></td></tr>`).join("");
   $("mtab").innerHTML = rows ? `<div class="tabwrap"><table>${rows}</table></div>` : "<p class='leer'>Keine Spiele für diesen Filter.</p>";
@@ -470,7 +479,7 @@ function spielWaehlen(id, still) {
   if (!m) { WAHL_SPIEL = null; $("mform").hidden = true; return; }
   WAHL_SPIEL = id; spieleListe();
   const ft = (DATEN.ligen.find(l => l.nr == m.liga) || {}).first_to;
-  $("m_titel").textContent = `#${m.id} · ${ligaName(m.liga)} · Spieltag ${m.spieltag}`;
+  $("m_titel").textContent = `#${m.id} · ${ligaLabel(m.liga, m.staffel)} · Spieltag ${m.spieltag}`;
   $("m_paar").textContent = `${m.heim} (Heim) – ${m.gast} (Gast)` + (ft ? ` · First to ${ft}` : "");
   $("l_heim").textContent = m.heim; $("l_gast").textContent = m.gast;
   $("m_status").innerHTML = Object.entries(STATUS_TEXT).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
@@ -508,10 +517,10 @@ function legsGeaendert() {
 const FERTIG = ["bestaetigt", "kampflos", "annulliert"];
 function opt(v, t) { return `<option value="${esc(v)}">${esc(t)}</option>`; }
 function spielerOpts(filter) {
-  return DATEN.spieler.filter(filter || (() => true)).map(p => opt(p.id, p.name + " · " + ligaName(p.liga) + " · " + p.status)).join("");
+  return DATEN.spieler.filter(filter || (() => true)).map(p => opt(p.id, p.name + " · " + ligaLabel(p.liga, spStaffel(p)) + " · " + p.status)).join("");
 }
 function spielOpts(filter) {
-  return DATEN.spiele.filter(filter).map(m => opt(m.id, `#${m.id} · ${ligaName(m.liga)} ST${m.spieltag} · ${m.heim} – ${m.gast} · ${STATUS_TEXT[m.status] || m.status}${ergText(m) ? " " + ergText(m) : ""}`)).join("");
+  return DATEN.spiele.filter(filter).map(m => opt(m.id, `#${m.id} · ${ligaLabel(m.liga, m.staffel)} ST${m.spieltag} · ${m.heim} – ${m.gast} · ${STATUS_TEXT[m.status] || m.status}${ergText(m) ? " " + ergText(m) : ""}`)).join("");
 }
 function auswahl(id, html, leer) {
   const alt = $(id).value;
@@ -537,8 +546,10 @@ function befehleRendern() {
   }).join("") : "<p class='leer'>Keine offenen Anmeldungen.</p>";
   $("b_beleg").innerHTML = DATEN.ligen.map(l => {
     const sp = DATEN.spieler.filter(p => p.status === "aktiv" && p.liga == l.nr);
-    return `<div class="zeile"><span><b>${esc(l.name)}</b></span><span class="meta">${sp.length} Spieler${sp.length ? ": " + sp.map(p => esc(p.name)).join(", ") : ""}</span></div>`;
+    const warn = sp.length > (DATEN.max_staffel || 10) ? ` <b style="color:var(--gold)">⚠️ Staffeln nötig</b>` : "";
+    return `<div class="zeile"><span><b>${esc(l.name)}</b>${warn}</span><span class="meta">${sp.length} Spieler${sp.length ? ": " + sp.map(p => esc(p.name) + (spStaffel(p) ? " (" + l.nr + spStaffel(p) + ")" : "")).join(", ") : ""}</span></div>`;
   }).join("");
+  staffelnRendern();
   // Einteilen / Entfernen / Statistik
   auswahl("b_ein_sp", spielerOpts(p => p.status !== "ausgeschieden"), "Spieler wählen …");
   auswahl("b_ein_liga", DATEN.ligen.map(l => opt(l.nr, l.name)).join(""), "Liga wählen …");
@@ -572,11 +583,59 @@ function befehleRendern() {
   const jetztStr = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
   const offen = laeuft ? DATEN.spiele.filter(m => m.status === "strittig" || (m.status === "offen" && m.deadline && m.deadline < jetztStr)) : [];
   $("b_offen").innerHTML = !laeuft ? "<p class='leer'>Es läuft keine Saison.</p>" : offen.length ? offen.map(m =>
-    `<div class="zeile"><span>${m.status === "strittig" ? "✋" : "⏰"} <b>#${m.id}</b> ${esc(ligaName(m.liga))} ST${m.spieltag} · ${esc(m.heim)} – ${esc(m.gast)}
+    `<div class="zeile"><span>${m.status === "strittig" ? "✋" : "⏰"} <b>#${m.id}</b> ${esc(ligaLabel(m.liga, m.staffel))} ST${m.spieltag} · ${esc(m.heim)} – ${esc(m.gast)}
       <span class="meta">${m.status === "strittig" ? "strittig" : "überfällig seit " + esc(m.deadline.replace("T", " "))}</span></span>
       <button class="klein" onclick="reiter('spiele');spielWaehlen(${m.id})">Öffnen</button></div>`).join("")
     : "<p class='leer'>Alles im Plan. 👍</p>";
 }
+// ---------- Staffeln ----------
+const BUCHST = "abcdefgh".split("");
+function staffelnRendern() {
+  const max = DATEN.max_staffel || 10; $("b_stf_max").textContent = max;
+  const teile = [];
+  for (const l of DATEN.ligen) {
+    const sp = DATEN.spieler.filter(p => p.status === "aktiv" && p.liga == l.nr).sort((a, b) => (b.avg_angegeben || 0) - (a.avg_angegeben || 0));
+    if (!sp.length) continue;
+    const noetig = Math.ceil(sp.length / max), hat = sp.some(p => spStaffel(p));
+    if (noetig < 2 && !hat) { teile.push(`<div class="zeile"><span><b>${esc(l.name)}</b> · ${sp.length} Spieler</span><span class="meta">keine Teilung nötig</span></div>`); continue; }
+    const n = Math.max(noetig, 2, ...sp.map(p => BUCHST.indexOf(spStaffel(p)) + 1));
+    const auswahl = p => `<select data-sp="${p.id}" data-liga="${l.nr}" style="width:auto" onchange="staffelZaehlen()">
+      <option value="">–</option>${BUCHST.slice(0, n + 1).map(b => `<option value="${b}" ${spStaffel(p) === b ? "selected" : ""}>${l.nr}${b}</option>`).join("")}</select>`;
+    teile.push(`<div style="margin:12px 0 4px"><b>${esc(l.name)}</b> · ${sp.length} Spieler · mindestens ${noetig} Staffel${noetig > 1 ? "n" : ""}
+      <button class="klein" onclick="staffelVorschlag(${l.nr}, ${noetig})">Vorschlag</button> <span class="meta" id="b_stf_z${l.nr}"></span></div>`
+      + sp.map(p => `<div class="zeile"><span>${esc(p.name)} <span class="meta">Avg ${p.avg_angegeben ?? "–"}</span></span>${auswahl(p)}</div>`).join(""));
+  }
+  $("b_stf").innerHTML = teile.join("") || "<p class='leer'>Noch keine eingeteilten Spieler.</p>";
+  staffelZaehlen();
+}
+function staffelVorschlag(liga, n) {
+  const sel = [...document.querySelectorAll(`#b_stf select[data-liga="${liga}"]`)];  // schon nach Average sortiert
+  n = Math.max(n, 2);
+  sel.forEach((s, i) => { const runde = Math.floor(i / n), pos = i % n; s.value = BUCHST[runde % 2 ? n - 1 - pos : pos]; });
+  staffelZaehlen();
+}
+function staffelZaehlen() {
+  const max = DATEN.max_staffel || 10;
+  for (const l of DATEN.ligen) {
+    const el = $("b_stf_z" + l.nr); if (!el) continue;
+    const z = {};
+    document.querySelectorAll(`#b_stf select[data-liga="${l.nr}"]`).forEach(s => { z[s.value || "–"] = (z[s.value || "–"] || 0) + 1; });
+    el.innerHTML = Object.keys(z).sort().map(k => {
+      const zu = k !== "–" && (z[k] > max || z[k] < 2);
+      return `<span style="${zu ? "color:#ffb4ae" : ""}">${k === "–" ? "ohne" : l.nr + k}: ${z[k]}</span>`;
+    }).join(" · ");
+  }
+}
+function bStaffelnSpeichern() {
+  const zuordnung = {};
+  document.querySelectorAll("#b_stf select").forEach(s => {
+    const p = DATEN.spieler.find(p => p.id === s.dataset.sp);
+    if (p && (s.value || "") !== spStaffel(p)) zuordnung[s.dataset.sp] = s.value || "-";
+  });
+  if (!Object.keys(zuordnung).length) { meldung("Keine Änderung.", ""); return; }
+  befehl("staffeln", {zuordnung}, Object.keys(zuordnung).length + " Spieler neu zuordnen?");
+}
+
 function ergebnisNamen() {
   const m = DATEN.spiele.find(m => m.id == $("b_erg_m").value);
   $("b_erg_lh").textContent = m ? m.heim : "Heim"; $("b_erg_lg").textContent = m ? m.gast : "Gast";
@@ -732,5 +791,5 @@ document.addEventListener("DOMContentLoaded", () => {
   anmelden(false);
 });
 </script></main>
-<footer><span class="spruch">Every Dart Counts.</span>Doppel B Liga · Online-Dartliga auf Dartsmind · organisiert auf Discord · Stand 21.12.2026 15:20 Uhr</footer>
+<footer><span class="spruch">Every Dart Counts.</span>Doppel B Liga · Online-Dartliga auf Dartsmind · organisiert auf Discord · Stand 21.12.2026 15:37 Uhr</footer>
 </body></html>
