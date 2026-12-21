@@ -3,7 +3,7 @@
 <title>Admin · Doppel B Liga</title><meta name="description" content="Doppel B Liga – Online-Dartliga auf Dartsmind: Tabellen, Spielplan, Ergebnisse">
 <meta name="theme-color" content="#050706"><meta property="og:title" content="Doppel B Liga"><meta property="og:image" content="assets/banner.jpg">
 <link rel="icon" href="assets/logo.jpg"><link rel="stylesheet" href="style.css"><meta name="robots" content="noindex,nofollow"></head><body>
-<header><div class="kopf"><a class="logo" href="index.html"><img src="assets/logo.jpg" alt="Logo Doppel B Liga"><span>Doppel B <em>Liga</em></span></a><nav><a href="index.html" class="">Start</a><a href="tabellen.html" class="">Tabellen</a><a href="spielplan.html" class="">Spielplan</a><a href="bestenliste.html" class="">Bestenliste</a><a href="spieler/index.html" class="">Spieler</a><a href="archiv.html" class="">Archiv</a><a href="regeln.html" class="">Regeln</a></nav></div></header>
+<header><div class="kopf"><a class="logo" href="index.html"><img src="assets/logo.jpg" alt="Logo Doppel B Liga"><span>Doppel B <em>Liga</em></span></a><nav><a href="index.html" class="">Start</a><a href="tabellen.html" class="">Tabellen</a><a href="spielplan.html" class="">Spielplan</a><a href="bestenliste.html" class="">Bestenliste</a><a href="ranking.html" class="">Ranking</a><a href="spieler/index.html" class="">Spieler</a><a href="archiv.html" class="">Archiv</a><a href="regeln.html" class="">Regeln</a></nav></div></header>
 <main><style>
 .adm input,.adm select,.adm textarea{background:#000;color:var(--text);border:1px solid var(--rand);border-radius:8px;
 padding:8px 10px;font:inherit;width:100%}
@@ -145,8 +145,27 @@ Er prüft es und übernimmt es innerhalb von ca. 1 Minute, auch in Discord. Daf�
         </div><p id="b_spiele_leer3" class="leer">Es läuft keine Saison.</p></div>
     </div>
 
+    <div class="bgruppe">Ranking (Elo-Freundschaftsspiele)</div>
+    <div class="bgrid">
+      <div class="karte bkarte"><h3>Rangliste</h3><span class="cmd">/rangliste</span><div id="b_rk_liste"></div></div>
+      <div class="karte bkarte"><h3>Ranking-Spiel werten</h3><span class="cmd">/ranking-werten</span>
+        <label for="b_rk_m">Spiel</label><select id="b_rk_m" onchange="rkNamen()"></select>
+        <div class="felder"><div><label for="b_rk_h">Legs <span id="b_rk_lh">🏠</span></label><input id="b_rk_h" inputmode="numeric"></div>
+          <div><label for="b_rk_g">Legs <span id="b_rk_lg">✈️</span></label><input id="b_rk_g" inputmode="numeric"></div></div>
+        <p class="meta">First to 3. Ein schon gewertetes Spiel wird neu verrechnet. Für Einsprüche und vergessene Bestätigungen.</p>
+        <div class="leiste"><button class="haupt" onclick="bRkWerten()">Werten</button></div></div>
+      <div class="karte bkarte"><h3>Ranking-Spiel annullieren</h3><span class="cmd">/ranking-annullieren</span>
+        <label for="b_rk_a">Spiel</label><select id="b_rk_a"></select>
+        <p class="meta">Das Spiel zählt dann nicht. War es schon gewertet, wird die Elo beider Spieler zurückgerechnet.</p>
+        <div class="leiste"><button class="gefahr" onclick="bRkAnnullieren()">Annullieren</button></div></div>
+    </div>
+
     <div class="bgruppe">Discord &amp; Webseite</div>
     <div class="bgrid">
+      <div class="karte bkarte"><h3>Ankündigung posten</h3><span class="cmd">#ankündigungen</span>
+        <p class="meta">Der Bot postet den Text in den Ankündigungs-Kanal. Discord-Schreibweise (**fett**), @everyone pingt alle.</p>
+        <textarea id="b_ank" maxlength="6000" placeholder="Text der Ankündigung …"></textarea>
+        <div class="leiste"><button class="haupt" onclick="bAnkuendigung()">Posten</button></div></div>
       <div class="karte bkarte"><h3>Regeln &amp; Texte neu posten</h3><span class="cmd">/regeln-posten</span>
         <p class="meta">Regeln, Willkommen und Info-Kanäle in Discord neu posten, z. B. nach Änderungen an config.json. Das Regelwerk selbst bearbeitest du im Reiter „Regeln“.</p>
         <div class="leiste"><button class="haupt" onclick="befehl('regeln-posten')">Neu posten</button></div></div>
@@ -166,6 +185,8 @@ Er prüft es und übernimmt es innerhalb von ca. 1 Minute, auch in Discord. Daf�
       <tr><td class="l"><span class="cmd">/meine-spiele</span></td><td class="l">Eigene Spiele, Termine und Ergebnisse</td></tr>
       <tr><td class="l"><span class="cmd">/statistik</span></td><td class="l">Statistik eines Spielers über alle Saisons</td></tr>
       <tr><td class="l"><span class="cmd">/webseite</span></td><td class="l">Link zur Liga-Webseite</td></tr>
+      <tr><td class="l"><span class="cmd">/gegnersuche</span></td><td class="l">Ranking: jetzt einen Gegner suchen (gilt 30 Minuten, First to 3)</td></tr>
+      <tr><td class="l"><span class="cmd">/rangliste</span></td><td class="l">Ranking: Elo-Rangliste und eigener Platz</td></tr>
       <tr><td class="l">Knöpfe im Spiel-Thread</td><td class="l">Termin vorschlagen · Ergebnis melden · Ligaleitung rufen</td></tr>
     </table></div>
   </div>
@@ -324,7 +345,7 @@ async function laden() {
   $("stand").textContent = "Datenstand " + (DATEN.stand || "?");
   $("starttext").value = DATEN.startseite || "";
   vorschau();
-  spielerListe(); spieleFilter(); spieleListe(); protokoll(); befehleRendern(); regelnLaden(false);
+  spielerListe(); spieleFilter(); spieleListe(); protokoll(); befehleRendern(); rankingRendern(); regelnLaden(false);
   if (WAHL_SPIELER) spielerWaehlen(WAHL_SPIELER, true); else $("spform").hidden = true;
   if (WAHL_SPIEL) spielWaehlen(WAHL_SPIEL, true); else $("mform").hidden = true;
   await warteschlange();
@@ -613,6 +634,40 @@ function bZurueck() {
 }
 
 
+
+function bAnkuendigung() {
+  const t = $("b_ank").value.trim(); if (!t) { meldung("Bitte einen Text eingeben.", "fehler"); return; }
+  befehl("ankuendigung", {text: t}, "Diese Ankündigung jetzt in #ankündigungen posten?" + (t.includes("@everyone") ? "\nAchtung: @everyone pingt alle Mitglieder." : ""));
+  $("b_ank").value = "";
+}
+// ---------- Ranking ----------
+const RK_STATUS = {offen: "läuft", gemeldet: "gemeldet", strittig: "strittig", bestaetigt: "gewertet"};
+function rankingRendern() {
+  const l = DATEN.ranking || [];
+  $("b_rk_liste").innerHTML = l.length ? l.slice(0, 15).map((p, i) => `<div class="zeile"><span><b>${i + 1}.</b> ${esc(p.name)}</span>
+    <span class="meta">Elo <b>${p.elo}</b> · ${p.siege} S / ${p.niederlagen} N</span></div>`).join("")
+    : "<p class='leer'>Noch keine gewerteten Ranking-Spiele.</p>";
+  const sp = DATEN.ranking_spiele || [];
+  const o = m => opt(m.id, `#${m.id} · ${m.heim} – ${m.gast} · ${RK_STATUS[m.status] || m.status}${m.heim_legs != null ? " " + m.heim_legs + ":" + m.gast_legs : ""} · ${m.erstellt}`);
+  auswahl("b_rk_m", sp.map(o).join(""), sp.length ? "Spiel wählen …" : "Keine Ranking-Spiele");
+  auswahl("b_rk_a", sp.map(o).join(""), sp.length ? "Spiel wählen …" : "Keine Ranking-Spiele");
+  rkNamen();
+}
+function rkNamen() {
+  const m = (DATEN.ranking_spiele || []).find(m => m.id == $("b_rk_m").value);
+  $("b_rk_lh").textContent = m ? m.heim + " 🏠" : "🏠"; $("b_rk_lg").textContent = m ? m.gast + " ✈️" : "✈️";
+}
+function bRkWerten() {
+  const m = $("b_rk_m").value, h = $("b_rk_h").value.trim(), g = $("b_rk_g").value.trim();
+  if (!m || h === "" || g === "") { meldung("Bitte Spiel und beide Legs eintragen.", "fehler"); return; }
+  befehl("ranking-werten", {spiel: Number(m), heim_legs: Number(h), gast_legs: Number(g)}, "Ranking-Spiel #" + m + " mit " + h + ":" + g + " werten?");
+  $("b_rk_h").value = ""; $("b_rk_g").value = "";
+}
+function bRkAnnullieren() {
+  const m = $("b_rk_a").value; if (!m) { meldung("Bitte ein Spiel wählen.", "fehler"); return; }
+  befehl("ranking-annullieren", {spiel: Number(m)}, "Ranking-Spiel #" + m + " annullieren? Eine schon verrechnete Elo wird zurückgerechnet.");
+}
+
 // ---------- Regeln ----------
 function inl(t) {
   return esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/`(.+?)`/g, "<code>$1</code>").replace(/\*(.+?)\*/g, "<em>$1</em>");
@@ -677,5 +732,5 @@ document.addEventListener("DOMContentLoaded", () => {
   anmelden(false);
 });
 </script></main>
-<footer><span class="spruch">Every Dart Counts.</span>Doppel B Liga · Online-Dartliga auf Dartsmind · organisiert auf Discord · Stand 21.12.2026 14:05 Uhr</footer>
+<footer><span class="spruch">Every Dart Counts.</span>Doppel B Liga · Online-Dartliga auf Dartsmind · organisiert auf Discord · Stand 21.12.2026 14:59 Uhr</footer>
 </body></html>
