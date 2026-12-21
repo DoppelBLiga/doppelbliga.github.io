@@ -38,6 +38,11 @@ border:1px solid var(--rand);border-radius:6px;padding:1px 6px;display:inline-bl
 .adm .stat div{background:#000;border:1px solid var(--rand);border-radius:8px;padding:6px 8px;text-align:center}
 .adm .stat b{display:block;font-size:17px}.adm .stat span{font-size:11px;color:var(--leise)}
 .adm .ref td{padding:6px 8px}
+.adm textarea.regeltext{min-height:520px;font:13.5px/1.5 ui-monospace,Consolas,monospace}
+.adm .rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px;align-items:start}
+.adm .rvorschau{max-height:640px;overflow:auto}.adm .rvorschau h2{font-size:16px;margin:18px 0 6px;color:var(--gold)}
+.adm .rvorschau li{margin:4px 0}.adm .rvorschau strong{color:var(--silber)}
+.adm .zaehler{font-size:12.5px;color:var(--leise)}
 [hidden]{display:none!important}
 </style>
 <div class="adm">
@@ -63,6 +68,7 @@ Er prüft es und übernimmt es innerhalb von ca. 1 Minute, auch in Discord. Daf�
   <div id="inhalt">
   <div class="tabs">
     <button data-t="befehle" onclick="reiter('befehle')">Befehle</button>
+    <button data-t="regeln" onclick="reiter('regeln')">Regeln</button>
     <button data-t="start" onclick="reiter('start')">Startseite</button>
     <button data-t="spieler" onclick="reiter('spieler')">Spieler</button>
     <button data-t="spiele" onclick="reiter('spiele')">Spiele</button>
@@ -142,7 +148,7 @@ Er prüft es und übernimmt es innerhalb von ca. 1 Minute, auch in Discord. Daf�
     <div class="bgruppe">Discord &amp; Webseite</div>
     <div class="bgrid">
       <div class="karte bkarte"><h3>Regeln &amp; Texte neu posten</h3><span class="cmd">/regeln-posten</span>
-        <p class="meta">Nach Änderungen an config.json oder texte.py: Regeln, Willkommen und Info-Kanäle aktualisieren.</p>
+        <p class="meta">Regeln, Willkommen und Info-Kanäle in Discord neu posten, z. B. nach Änderungen an config.json. Das Regelwerk selbst bearbeitest du im Reiter „Regeln“.</p>
         <div class="leiste"><button class="haupt" onclick="befehl('regeln-posten')">Neu posten</button></div></div>
       <div class="karte bkarte"><h3>Webseite neu hochladen</h3><span class="cmd">/webseite</span>
         <p class="meta">Erzeugt alle Seiten neu und lädt sie zu GitHub. Normalerweise passiert das automatisch.</p>
@@ -162,6 +168,27 @@ Er prüft es und übernimmt es innerhalb von ca. 1 Minute, auch in Discord. Daf�
       <tr><td class="l"><span class="cmd">/webseite</span></td><td class="l">Link zur Liga-Webseite</td></tr>
       <tr><td class="l">Knöpfe im Spiel-Thread</td><td class="l">Termin vorschlagen · Ergebnis melden · Ligaleitung rufen</td></tr>
     </table></div>
+  </div>
+
+  <div id="t_regeln" hidden>
+    <p class="unter">Das Regelwerk, wie es im Discord-Kanal #regeln und auf der Webseite steht. Nach dem Speichern
+    übernimmt der Bot es in ca. 1 Minute, die Webseite ist 1–2 Minuten später aktuell.</p>
+    <p id="regelquelle" class="meta"></p>
+    <div class="rgrid">
+      <div class="karte">
+        <h3>Bearbeiten</h3>
+        <p class="meta">Discord-Schreibweise: <code>**fett**</code>, <code>*kursiv*</code>, <code># Überschrift</code>,
+        Paragraphen als eigene Zeile <code>**§3 Spielmodus**</code>, Listen mit <code>1.</code> oder <code>•</code>.
+        Leerzeile = neuer Absatz. Lange Texte teilt der Bot automatisch auf mehrere Nachrichten auf.</p>
+        <textarea id="regeltext" class="regeltext" oninput="regelnVorschau()" spellcheck="true"></textarea>
+        <p id="regelzaehler" class="zaehler"></p>
+        <label class="check"><input id="regeldiscord" type="checkbox" checked> Direkt im Discord-Regelkanal aktualisieren</label>
+        <div class="leiste"><button class="haupt" onclick="regelnSpeichern()">Regeln speichern</button>
+          <button onclick="regelnLaden(true)">Änderungen verwerfen</button>
+          <button id="regelreset" class="gefahr" onclick="regelnZuruecksetzen()" hidden>Auf Vorlage zurücksetzen</button></div>
+      </div>
+      <div class="karte rvorschau regeln"><h3>Vorschau (Webseite)</h3><h1 style="font-size:20px">Regelwerk</h1><div id="regelvorschau"></div></div>
+    </div>
   </div>
 
   <div id="t_start" hidden>
@@ -303,7 +330,7 @@ async function laden() {
   $("stand").textContent = "Datenstand " + (DATEN.stand || "?");
   $("starttext").value = DATEN.startseite || "";
   vorschau();
-  spielerListe(); spieleFilter(); spieleListe(); protokoll(); befehleRendern();
+  spielerListe(); spieleFilter(); spieleListe(); protokoll(); befehleRendern(); regelnLaden(false);
   if (WAHL_SPIELER) spielerWaehlen(WAHL_SPIELER, true); else $("spform").hidden = true;
   if (WAHL_SPIEL) spielWaehlen(WAHL_SPIEL, true); else $("mform").hidden = true;
   await warteschlange();
@@ -592,6 +619,50 @@ function bZurueck() {
   befehl("spiel-zuruecksetzen", {spiel: Number(m)}, "Ergebnis von Spiel #" + m + " löschen und das Spiel wieder öffnen?");
 }
 
+
+// ---------- Regeln ----------
+function inl(t) {
+  return esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/`(.+?)`/g, "<code>$1</code>").replace(/\*(.+?)\*/g, "<em>$1</em>");
+}
+function regelnVorschau() {
+  const text = $("regeltext").value, out = []; let liste = null;
+  for (const zeile of text.split("\n")) {
+    const z = zeile.trim(), typ = /^\d+\.\s/.test(z) ? "ol" : z.startsWith("•") ? "ul" : null;
+    if (liste && typ !== liste) { out.push("</" + liste + ">"); liste = null; }
+    if (!z) continue;
+    if (z.startsWith("# ")) continue; // Hauptüberschrift steht auf der Webseite schon als Seitentitel
+    if (typ) { if (!liste) { out.push("<" + typ + ">"); liste = typ; } out.push("<li>" + inl(z.replace(/^(\d+\.|•)\s*/, "")) + "</li>"); }
+    else if (/^\*\*§\d+.*\*\*$/.test(z)) out.push("<h2>" + esc(z.replace(/^\*+|\*+$/g, "")) + "</h2>");
+    else out.push("<p>" + inl(z) + "</p>");
+  }
+  if (liste) out.push("</" + liste + ">");
+  $("regelvorschau").innerHTML = out.join("") || "<p class='leer'>Leer.</p>";
+  const n = text.length, geaendert = text.trim() !== (DATEN.regeln || "").trim();
+  $("regelzaehler").textContent = n.toLocaleString("de-DE") + " Zeichen" + (geaendert ? " · ✏️ ungespeicherte Änderungen" : "");
+}
+function regelnLaden(erzwingen) {
+  const ta = $("regeltext"), ungespeichert = ta.dataset.basis !== undefined && ta.value !== ta.dataset.basis;
+  if (erzwingen || !ungespeichert) { ta.value = DATEN.regeln || ""; ta.dataset.basis = ta.value; }
+  $("regelquelle").textContent = DATEN.regeln_eigen ? "Eigenes Regelwerk (im Admin-Bereich bearbeitet)."
+    : "Vorlage aus dem Bot. Zahlen wie Punkte, Fristen und Ligen kommen aus der config.json.";
+  $("regelreset").hidden = !DATEN.regeln_eigen;
+  regelnVorschau();
+}
+function regelnSpeichern() {
+  const text = $("regeltext").value.trim();
+  if (!text) { meldung("Das Regelwerk darf nicht leer sein.", "fehler"); return; }
+  if (text === (DATEN.regeln || "").trim()) { meldung("Keine Änderung.", ""); return; }
+  const dc = $("regeldiscord").checked;
+  if (!confirm("Regelwerk speichern?" + (dc ? "\nEs wird auch im Discord-Regelkanal aktualisiert." : ""))) return;
+  $("regeltext").dataset.basis = $("regeltext").value;
+  senden({art: "regeln", text, alt: DATEN.regeln || "", discord: dc});
+}
+function regelnZuruecksetzen() {
+  if (!confirm("Eigenes Regelwerk löschen und wieder die Vorlage des Bots verwenden?")) return;
+  delete $("regeltext").dataset.basis;
+  senden({art: "regeln", zuruecksetzen: true, alt: DATEN.regeln || "", discord: $("regeldiscord").checked});
+}
+
 // ---------- Protokoll ----------
 function protokoll() {
   const p = DATEN.protokoll || [];
@@ -603,7 +674,7 @@ function protokoll() {
 // ---------- Reiter ----------
 function reiter(name) {
   for (const b of document.querySelectorAll(".tabs button")) b.classList.toggle("aktiv", b.dataset.t === name);
-  for (const t of ["befehle", "start", "spieler", "spiele", "prot"]) $("t_" + t).hidden = t !== name;
+  for (const t of ["befehle", "regeln", "start", "spieler", "spiele", "prot"]) $("t_" + t).hidden = t !== name;
   try { sessionStorage.setItem("dbl_tab", name); } catch (e) {}
 }
 document.addEventListener("DOMContentLoaded", () => {
@@ -613,5 +684,5 @@ document.addEventListener("DOMContentLoaded", () => {
   anmelden(false);
 });
 </script></main>
-<footer><span class="spruch">Every Dart Counts.</span>Doppel B Liga · Online-Dartliga auf Dartsmind · organisiert auf Discord · Stand 21.12.2026 12:36 Uhr</footer>
+<footer><span class="spruch">Every Dart Counts.</span>Doppel B Liga · Online-Dartliga auf Dartsmind · organisiert auf Discord · Stand 21.12.2026 13:12 Uhr</footer>
 </body></html>
