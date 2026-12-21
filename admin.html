@@ -128,7 +128,7 @@ Er prüft es und übernimmt es innerhalb von ca. 1 Minute, auch in Discord. Daf�
           <label for="b_erg_m">Spiel</label><select id="b_erg_m" onchange="ergebnisNamen()"></select>
           <div class="felder"><div><label for="b_erg_h">Legs <span id="b_erg_lh">Heim</span></label><input id="b_erg_h" inputmode="numeric"></div>
             <div><label for="b_erg_g">Legs <span id="b_erg_lg">Gast</span></label><input id="b_erg_g" inputmode="numeric"></div></div>
-          <p class="meta"><span id="b_erg_ft"></span>Wertet sofort (Ergebnis-Kanal, Tabelle, Thread zu). Averages usw. im Reiter „Spiele“.</p>
+          <p class="meta"><span id="b_erg_ft"></span>Wertet sofort (Ergebnis-Kanal, Tabelle, Thread zu).</p>
           <div class="leiste"><button class="haupt" onclick="bErgebnis()">Ergebnis werten</button></div>
         </div><p id="b_spiele_leer1" class="leer">Es läuft keine Saison.</p></div>
       <div class="karte bkarte"><h3>Kampflos werten</h3><span class="cmd">/kampflos</span>
@@ -235,12 +235,6 @@ Er prüft es und übernimmt es innerhalb von ca. 1 Minute, auch in Discord. Daf�
       <div class="felder">
         <div><label for="m_heim_legs">Legs <span id="l_heim"></span></label><input id="m_heim_legs" inputmode="numeric" oninput="legsGeaendert()"></div>
         <div><label for="m_gast_legs">Legs <span id="l_gast"></span></label><input id="m_gast_legs" inputmode="numeric" oninput="legsGeaendert()"></div>
-        <div><label for="m_heim_avg">Average Heim</label><input id="m_heim_avg" inputmode="decimal"></div>
-        <div><label for="m_gast_avg">Average Gast</label><input id="m_gast_avg" inputmode="decimal"></div>
-        <div><label for="m_heim_180">180er Heim</label><input id="m_heim_180" inputmode="numeric"></div>
-        <div><label for="m_gast_180">180er Gast</label><input id="m_gast_180" inputmode="numeric"></div>
-        <div><label for="m_heim_hf">Höchstes Finish Heim</label><input id="m_heim_hf" inputmode="numeric"></div>
-        <div><label for="m_gast_hf">Höchstes Finish Gast</label><input id="m_gast_hf" inputmode="numeric"></div>
       </div>
       <p class="meta">„bestätigt“ oder „kampflos“ wertet das Spiel sofort (Ergebnis-Kanal, Tabelle, Thread wird geschlossen).
       „offen“ löscht das Ergebnis und öffnet den Thread wieder. Ein neuer Termin wird im Spiel-Thread angekündigt.</p>
@@ -449,7 +443,7 @@ function spieleListe() {
     <td><button class="klein" onclick="spielWaehlen(${m.id})">Bearbeiten</button></td></tr>`).join("");
   $("mtab").innerHTML = rows ? `<div class="tabwrap"><table>${rows}</table></div>` : "<p class='leer'>Keine Spiele für diesen Filter.</p>";
 }
-const M_FELDER = ["status", "heim_legs", "gast_legs", "heim_avg", "gast_avg", "heim_180", "gast_180", "heim_hf", "gast_hf", "termin", "deadline"];
+const M_FELDER = ["status", "heim_legs", "gast_legs", "termin", "deadline"];
 function spielWaehlen(id, still) {
   const m = DATEN.spiele.find(m => m.id === id);
   if (!m) { WAHL_SPIEL = null; $("mform").hidden = true; return; }
@@ -460,7 +454,6 @@ function spielWaehlen(id, still) {
   $("l_heim").textContent = m.heim; $("l_gast").textContent = m.gast;
   $("m_status").innerHTML = Object.entries(STATUS_TEXT).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
   for (const f of M_FELDER) $("m_" + f).value = m[f] ?? "";
-  for (const f of ["heim_180", "gast_180", "heim_hf", "gast_hf"]) if (m[f] === 0) $("m_" + f).value = "";
   $("mform").hidden = false;
   if (!still) $("mform").scrollIntoView({behavior: "smooth", block: "start"});
 }
@@ -578,8 +571,8 @@ function statistikZeigen() {
   if (!id) { $("b_st_erg").innerHTML = ""; return; }
   if (!w) { $("b_st_erg").innerHTML = "<p class='leer'>Noch keine gewerteten Spiele.</p>"; return; }
   const k = (wert, t) => `<div><b>${wert ?? "–"}</b><span>${t}</span></div>`;
-  $("b_st_erg").innerHTML = `<div class="stat">${k(w.spiele + " (" + w.siege + "/" + w.niederlagen + ")", "Spiele S/N")}${k(w.legs, "Legs")}
-    ${k(w.avg, "Ø Average")}${k(w.bester_avg, "Bester Avg")}${k(w.n180, "180er")}${k(w.hf, "High Finish")}</div>`;
+  $("b_st_erg").innerHTML = `<div class="stat">${k(w.spiele, "Spiele")}${k(w.siege + "/" + w.niederlagen, "Siege/Niederl.")}
+    ${k(w.legs, "Legs")}${k((w.diff > 0 ? "+" : "") + w.diff, "Leg-Differenz")}${k(w.quote + " %", "Siegquote")}</div>`;
 }
 function bEinteilen() {
   const sp = $("b_ein_sp").value, l = $("b_ein_liga").value;
@@ -684,5 +677,5 @@ document.addEventListener("DOMContentLoaded", () => {
   anmelden(false);
 });
 </script></main>
-<footer><span class="spruch">Every Dart Counts.</span>Doppel B Liga · Online-Dartliga auf Dartsmind · organisiert auf Discord · Stand 21.12.2026 14:00 Uhr</footer>
+<footer><span class="spruch">Every Dart Counts.</span>Doppel B Liga · Online-Dartliga auf Dartsmind · organisiert auf Discord · Stand 21.12.2026 14:05 Uhr</footer>
 </body></html>
