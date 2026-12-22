@@ -623,7 +623,7 @@ function befehleRendern() {
     kampflosSeiten(); ergebnisNamen();
   }
   const jetztStr = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
-  const offen = laeuft ? DATEN.spiele.filter(m => m.status === "strittig" || (m.status === "offen" && m.deadline && m.deadline < jetztStr)) : [];
+  const offen = laeuft ? DATEN.spiele.filter(m => m.status === "strittig" || (m.status === "offen" && m.deadline && m.deadline < jetztStr && !(m.termin && m.termin > jetztStr))) : [];
   $("b_offen").innerHTML = !laeuft ? "<p class='leer'>Es läuft keine Saison.</p>" : offen.length ? offen.map(m =>
     `<div class="zeile"><span>${m.status === "strittig" ? "✋" : "⏰"} <b>#${m.id}</b> ${esc(ligaLabel(m.liga, m.staffel))} ST${m.spieltag} · ${esc(m.heim)} – ${esc(m.gast)}
       <span class="meta">${m.status === "strittig" ? "strittig" : "überfällig seit " + esc(m.deadline.replace("T", " "))}</span></span>
@@ -879,5 +879,5 @@ document.addEventListener("DOMContentLoaded", () => {
   anmelden(false);
 });
 </script></main>
-<footer><span class="spruch">Every Dart Counts.</span>Doppel B Liga · Online-Dartliga auf Dartsmind · organisiert auf Discord · Stand 22.12.2026 22:08 Uhr<br>Besucherzählung ohne Cookies mit <a href="https://www.goatcounter.com/help/privacy" rel="noopener">GoatCounter</a><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
+<footer><span class="spruch">Every Dart Counts.</span>Doppel B Liga · Online-Dartliga auf Dartsmind · organisiert auf Discord · Stand 22.12.2026 22:52 Uhr<br>Besucherzählung ohne Cookies mit <a href="https://www.goatcounter.com/help/privacy" rel="noopener">GoatCounter</a><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
 </body></html>
