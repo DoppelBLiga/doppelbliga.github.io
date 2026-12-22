@@ -97,7 +97,7 @@ Er prüft es und übernimmt es innerhalb von ca. 1 Minute, auch in Discord. Daf�
       <div class="karte bkarte"><h3>Spieler einteilen / verschieben</h3><span class="cmd">/einteilen</span>
         <label for="b_ein_sp">Spieler</label><select id="b_ein_sp"></select>
         <label for="b_ein_liga">Liga</label><select id="b_ein_liga"></select>
-        <p class="meta">Setzt Status „aktiv“ und die Discord-Rollen. Vor dem Saisonstart kommt er direkt in den Spielplan. Läuft die Saison schon, steigt er zur nächsten ein, oder du nimmst ihn mit dem zweiten Knopf sofort auf.</p>
+        <p class="meta">Setzt Status „aktiv“ und die Discord-Rollen. Bis zur Einteilung bleiben alle in der Lobby. Danach und vor dem Saisonstart kommt er direkt in den Spielplan. Läuft die Saison schon, steigt er zur nächsten ein, oder du nimmst ihn mit dem zweiten Knopf sofort auf.</p>
         <div class="leiste"><button class="haupt" onclick="bEinteilen()">Einteilen</button>
           <button onclick="bEinsteigen()">In laufende Saison aufnehmen</button></div></div>
       <div class="karte bkarte"><h3>Spieler entfernen</h3><span class="cmd">/spieler-entfernen</span>
@@ -580,11 +580,12 @@ function befehleRendern() {
   const laeuft = DATEN.saison && DATEN.saison.status !== "beendet";
   // Anmeldungen
   const wartend = DATEN.spieler.filter(p => p.status === "angemeldet");
-  $("b_anm").innerHTML = wartend.length ? wartend.map(p => {
+  const lobby = (DATEN.einteilung || {}).lobby;
+  $("b_anm").innerHTML = (lobby ? `<p class="meta">Alle ${wartend.length} sind bis zur Einteilung in der Lobby. Verteilt werden sie unten bei „Ligen einteilen“.</p>` : "") + (wartend.length ? wartend.map(p => {
     const vs = (DATEN.vorschlaege || {})[p.id];
     return `<div class="zeile"><span><b>${esc(p.name)}</b> <span class="meta">${esc(p.dartsmind_name)} · Avg ${p.avg_angegeben ?? "–"}</span></span>
-      <span>${DATEN.ligen.map(l => `<button class="klein ${l.nr == vs ? "haupt" : ""}" onclick="befehl('einteilen',{spieler:'${p.id}',liga:${l.nr}})">${esc(l.name)}</button>`).join(" ")}</span></div>`;
-  }).join("") : "<p class='leer'>Keine offenen Anmeldungen.</p>";
+      <span>${lobby ? "" : DATEN.ligen.map(l => `<button class="klein ${l.nr == vs ? "haupt" : ""}" onclick="befehl('einteilen',{spieler:'${p.id}',liga:${l.nr}})">${esc(l.name)}</button>`).join(" ")}</span></div>`;
+  }).join("") : "<p class='leer'>Keine offenen Anmeldungen.</p>");
   $("b_beleg").innerHTML = DATEN.ligen.map(l => {
     const sp = DATEN.spieler.filter(p => p.status === "aktiv" && p.liga == l.nr);
     const warn = (DATEN.liga_voll || {})[l.nr] ? ` <b style="color:var(--gold)">⚠️ zu voll</b>` : "";
@@ -657,8 +658,8 @@ function ligenRendern() {
   const hoechst = Math.max(1, Math.min(DATEN.ligen.length, Math.floor(n / 2))), auto = Math.min(hoechst, Math.max(1, Math.ceil(n / max)));
   $("b_le_n").innerHTML = Array.from({length: hoechst}, (_, i) => i + 1).map(k =>
     `<option value="${k}" ${k === auto ? "selected" : ""}>${k} (${ligenBloecke(n, k).join(" / ")} Spieler)${k === auto ? " – Vorschlag" : ""}</option>`).join("");
-  $("b_le_info").textContent = d.sperre || (d.endgueltig ? "Nach dem Anmeldeschluss schon eingeteilt." :
-    d.schluss ? "Anmeldeschluss: " + d.schluss + ". Vorher ist die Einteilung nur vorläufig." : "");
+  $("b_le_info").textContent = d.sperre || (!d.lobby ? "Die Ligen sind schon eingeteilt. Du kannst sie hier noch ändern." :
+    "Alle sind in der Lobby." + (d.schluss ? " Anmeldeschluss: " + d.schluss + "." : ""));
   $("b_le_ok").disabled = !!d.sperre || n < 2;
   ligenVorschlag();
 }
@@ -667,7 +668,7 @@ function ligenVorschlag() {
   const zu = []; ligenBloecke(d.reihenfolge.length, Number($("b_le_n").value) || 1).forEach((g, i) => { for (let j = 0; j < g; j++) zu.push(nrn[i]); });
   $("b_le").innerHTML = d.reihenfolge.map((id, i) => {
     const p = DATEN.spieler.find(p => p.id === id); if (!p) return "";
-    const war = p.status === "angemeldet" ? "neu" : p.liga && p.liga != zu[i] ? "bisher Liga " + p.liga : "";
+    const war = p.liga ? (p.liga != zu[i] ? "bisher Liga " + p.liga : "") : d.lobby ? "" : "neu";
     return `<div class="zeile"><span>${i + 1}. <b>${esc(p.dartsmind_name || p.name)}</b> <span class="meta">${p.avg_angegeben ? "Avg " + p.avg_angegeben : "kein Average"}${war ? " · " + war : ""}</span></span>
       <select data-sp="${p.id}" style="width:auto">${DATEN.ligen.map(l => `<option value="${l.nr}" ${l.nr == zu[i] ? "selected" : ""}>${esc(l.name)}</option>`).join("")}</select></div>`;
   }).join("") || "<p class='leer'>Noch keine Spieler.</p>";
@@ -878,5 +879,5 @@ document.addEventListener("DOMContentLoaded", () => {
   anmelden(false);
 });
 </script></main>
-<footer><span class="spruch">Every Dart Counts.</span>Doppel B Liga · Online-Dartliga auf Dartsmind · organisiert auf Discord · Stand 22.12.2026 21:46 Uhr<br>Besucherzählung ohne Cookies mit <a href="https://www.goatcounter.com/help/privacy" rel="noopener">GoatCounter</a><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
+<footer><span class="spruch">Every Dart Counts.</span>Doppel B Liga · Online-Dartliga auf Dartsmind · organisiert auf Discord · Stand 22.12.2026 22:05 Uhr<br>Besucherzählung ohne Cookies mit <a href="https://www.goatcounter.com/help/privacy" rel="noopener">GoatCounter</a><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
 </body></html>
