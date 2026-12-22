@@ -32,6 +32,14 @@
  },
  "spieler": [
   {
+   "id": "ebe3069ea7",
+   "name": "Airidarts",
+   "dartsmind_name": "airidarts",
+   "avg_angegeben": 51.0,
+   "liga": null,
+   "status": "angemeldet"
+  },
+  {
    "id": "92f616de97",
    "name": "Cat962",
    "dartsmind_name": "CAT962",
@@ -544,7 +552,9 @@
   }
  ],
  "statistik": {},
- "vorschlaege": {},
+ "vorschlaege": {
+  "ebe3069ea7": 2
+ },
  "saisonende": {
   "text": "🏆 Meister Liga 3: Cat962\n⬆️ Cat962: Liga 3 → Liga 2 (Platz 1)\n⬆️ DasBurn: Liga 3 → Liga 2 (Platz 2)\n⬇️ IIMartin10II: Liga 3 → Liga 4 (Platz 4)\n⬇️ Wall E: Liga 3 → Liga 4 (Platz 5)",
   "offen": 20
@@ -616,5 +626,5 @@
    "erstellt": "2026-12-21 21:55"
   }
  ],
- "stand": "22.12.2026 16:29"
+ "stand": "22.12.2026 16:30"
 }
