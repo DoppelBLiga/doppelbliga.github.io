@@ -48,6 +48,14 @@
    "status": "aktiv"
   },
   {
+   "id": "093680cf35",
+   "name": "Diversion811",
+   "dartsmind_name": "DIVERSION811",
+   "avg_angegeben": 34.04,
+   "liga": null,
+   "status": "angemeldet"
+  },
+  {
    "id": "a0fceb3c27",
    "name": "IIMartin10II",
    "dartsmind_name": "IIMARTIN10II",
@@ -220,7 +228,9 @@
   }
  ],
  "statistik": {},
- "vorschlaege": {},
+ "vorschlaege": {
+  "093680cf35": 4
+ },
  "saisonende": {
   "text": "🏆 Meister Liga 3: DasBurn\n⬆️ DasBurn: Liga 3 → Liga 2 (Platz 1)\n⬆️ DIRKBLN🇩🇪: Liga 3 → Liga 2 (Platz 2)\n⬇️ Wall E: Liga 3 → Liga 4 (Platz 3)",
   "offen": 6
@@ -274,5 +284,5 @@
    "erstellt": "2026-12-21 21:55"
   }
  ],
- "stand": "22.12.2026 12:48"
+ "stand": "22.12.2026 13:07"
 }
