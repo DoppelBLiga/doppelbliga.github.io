@@ -80,6 +80,14 @@
    "status": "aktiv"
   },
   {
+   "id": "42b48f03f9",
+   "name": "Vermi",
+   "dartsmind_name": "VERMI",
+   "avg_angegeben": 44.93,
+   "liga": null,
+   "status": "angemeldet"
+  },
+  {
    "id": "39b8c25453",
    "name": "Wall E",
    "dartsmind_name": "wall e",
@@ -552,7 +560,9 @@
   }
  ],
  "statistik": {},
- "vorschlaege": {},
+ "vorschlaege": {
+  "42b48f03f9": 3
+ },
  "saisonende": {
   "text": "🏆 Meister Liga 3: Cat962\n⬆️ Cat962: Liga 3 → Liga 2 (Platz 1)\n⬆️ DasBurn: Liga 3 → Liga 2 (Platz 2)\n⬇️ IIMartin10II: Liga 3 → Liga 4 (Platz 4)\n⬇️ Wall E: Liga 3 → Liga 4 (Platz 5)",
   "offen": 20
@@ -624,5 +634,5 @@
    "erstellt": "2026-12-21 21:55"
   }
  ],
- "stand": "22.12.2026 16:35"
+ "stand": "22.12.2026 19:01"
 }
