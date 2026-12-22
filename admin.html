@@ -65,6 +65,15 @@ Er prüft es und übernimmt es innerhalb von ca. 1 Minute, auch in Discord. Daf�
   <div id="meldung" class="hinweis" hidden></div>
   <div id="schlange" class="hinweis warten" hidden></div>
 
+  <div class="karte" id="besucher" style="margin-top:14px">
+    <div class="leiste" style="margin-top:0;justify-content:space-between"><h3 style="margin:0">Besucher</h3>
+      <a class="meta" href="https://doppelbliga.goatcounter.com" target="_blank" rel="noopener">Ausführliche Statistik ›</a></div>
+    <div class="stat"><div><b id="bz_heute">–</b><span>Heute</span></div><div><b id="bz_woche">–</b><span>Letzte 7 Tage</span></div>
+      <div><b id="bz_monat">–</b><span>Letzter Monat</span></div><div><b id="bz_gesamt">–</b><span>Gesamt</span></div>
+      <div><b id="bz_mein">–</b><span>Mein Bereich, gesamt</span></div></div>
+    <p class="meta" id="bz_text" style="margin:8px 0 0"></p>
+  </div>
+
   <div id="inhalt">
   <div class="tabs">
     <button data-t="befehle" onclick="reiter('befehle')">Befehle</button>
@@ -339,8 +348,31 @@ function abmelden() {
   TOKEN = ""; location.reload();
 }
 
+// ---------- Besucher (GoatCounter) ----------
+const ZAEHLER_URL = "https://doppelbliga.goatcounter.com/counter/";
+async function besucherZahl(pfad, start) {
+  const r = await fetch(ZAEHLER_URL + pfad + ".json" + (start ? "?start=" + start : ""), {credentials: "omit"});
+  if (r.status === 404 && pfad !== "TOTAL") return "0";  // Seite wurde noch nie aufgerufen
+  if (!r.ok) throw new Error(r.status);
+  return (await r.json()).count;
+}
+async function besucherLaden() {
+  const heute = new Date().toLocaleDateString("sv");
+  try {
+    for (const [id, pfad, start] of [["gesamt", "TOTAL", ""], ["heute", "TOTAL", heute], ["woche", "TOTAL", "week"],
+                                     ["monat", "TOTAL", "month"], ["mein", encodeURIComponent("/mein-bereich"), ""]])
+      $("bz_" + id).textContent = await besucherZahl(pfad, start);
+    $("bz_text").textContent = "Gezählt seit 22.12.2026. Die Zahlen können bis zu 4 Stunden alt sein. " +
+      "Wer mehrere Seiten öffnet, kann mehrfach zählen.";
+  } catch (e) {
+    $("bz_text").textContent = "Keine Zahlen verfügbar. Ist in GoatCounter unter Settings " +
+      "„Allow adding visitor counts on your website“ eingeschaltet? Auch ein Werbeblocker kann die Abfrage sperren.";
+  }
+}
+
 // ---------- Daten ----------
 async function laden() {
+  besucherLaden();
   const r = await gh("GET", "/contents/daten.json?ref=" + ZWEIG + "&t=" + Date.now(), null, true);
   if (r.status === 404) {
     $("inhalt").hidden = true;
@@ -791,5 +823,5 @@ document.addEventListener("DOMContentLoaded", () => {
   anmelden(false);
 });
 </script></main>
-<footer><span class="spruch">Every Dart Counts.</span>Doppel B Liga · Online-Dartliga auf Dartsmind · organisiert auf Discord · Stand 22.12.2026 06:58 Uhr<br>Besucherzählung ohne Cookies mit <a href="https://www.goatcounter.com/help/privacy" rel="noopener">GoatCounter</a><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
+<footer><span class="spruch">Every Dart Counts.</span>Doppel B Liga · Online-Dartliga auf Dartsmind · organisiert auf Discord · Stand 22.12.2026 07:17 Uhr<br>Besucherzählung ohne Cookies mit <a href="https://www.goatcounter.com/help/privacy" rel="noopener">GoatCounter</a><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
 </body></html>
