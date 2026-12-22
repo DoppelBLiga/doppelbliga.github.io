@@ -32,6 +32,14 @@
  },
  "spieler": [
   {
+   "id": "92f616de97",
+   "name": "Cat962",
+   "dartsmind_name": "CAT962",
+   "avg_angegeben": 47.0,
+   "liga": null,
+   "status": "angemeldet"
+  },
+  {
    "id": "7a21c7a7a5",
    "name": "DasBurn",
    "dartsmind_name": "DartsBurn",
@@ -384,7 +392,9 @@
   }
  ],
  "statistik": {},
- "vorschlaege": {},
+ "vorschlaege": {
+  "92f616de97": 3
+ },
  "saisonende": {
   "text": "🏆 Meister Liga 3: DasBurn\n⬆️ DasBurn: Liga 3 → Liga 2 (Platz 1)\n⬆️ DIRKBLN🇩🇪: Liga 3 → Liga 2 (Platz 2)\n⬇️ IIMartin10II: Liga 3 → Liga 4 (Platz 3)\n⬇️ Wall E: Liga 3 → Liga 4 (Platz 4)",
   "offen": 12
@@ -456,5 +466,5 @@
    "erstellt": "2026-12-21 21:55"
   }
  ],
- "stand": "22.12.2026 13:29"
+ "stand": "22.12.2026 16:25"
 }
