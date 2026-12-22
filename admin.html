@@ -91,7 +91,7 @@ Er prüft es und übernimmt es innerhalb von ca. 1 Minute, auch in Discord. Daf�
     <div class="bgruppe">Spieler &amp; Anmeldungen</div>
     <div class="bgrid">
       <div class="karte bkarte"><h3>Offene Anmeldungen</h3><span class="cmd">/anmeldungen</span>
-        <p class="meta">Ein Klick auf eine Liga teilt den Spieler ein (grün = Vorschlag nach Average).</p>
+        <p class="meta">Ein Klick auf eine Liga teilt den Spieler ein (grün = passende Liga nach aktuellem Stand).</p>
         <div id="b_anm"></div>
         <h3 style="margin-top:14px">Belegung</h3><div id="b_beleg"></div></div>
       <div class="karte bkarte"><h3>Spieler einteilen / verschieben</h3><span class="cmd">/einteilen</span>
@@ -110,6 +110,14 @@ Er prüft es und übernimmt es innerhalb von ca. 1 Minute, auch in Discord. Daf�
     </div>
 
     <div class="bgruppe">Saison</div>
+    <div class="karte" style="margin-bottom:14px"><h3>Ligen einteilen</h3><span class="cmd">/ligen-einteilen</span>
+      <p class="meta">Teilt alle Spieler von stark nach schwach in gleich große Ligen. Erste Saison nach Average, danach zählen Auf- und
+      Abstieg, nur neue Spieler kommen nach Average dazu. Du kannst jeden Spieler vor dem Speichern noch verschieben.</p>
+      <p class="meta" id="b_le_info"></p>
+      <label for="b_le_n">Anzahl Ligen</label><select id="b_le_n" onchange="ligenVorschlag()"></select>
+      <div id="b_le"></div>
+      <div class="leiste"><button class="haupt" id="b_le_ok" onclick="bLigenEinteilen()">So einteilen</button>
+        <button onclick="ligenRendern()">Vorschlag wiederherstellen</button></div></div>
     <div class="karte" style="margin-bottom:14px"><h3>Staffeln einteilen</h3><span class="cmd">/staffel</span>
       <p class="meta">Hat eine Liga mehr als <b id="b_stf_max">10</b> Spieler, teilst du sie vor dem Saisonstart in Staffeln (z. B. 3a, 3b)
       oder lässt sie größer spielen. Jede Staffel spielt ihre eigene Tabelle, Auf- und Abstieg gelten pro Staffel. Nach dem Saisonende werden die Staffeln
@@ -582,7 +590,7 @@ function befehleRendern() {
     const warn = (DATEN.liga_voll || {})[l.nr] ? ` <b style="color:var(--gold)">⚠️ zu voll</b>` : "";
     return `<div class="zeile"><span><b>${esc(l.name)}</b>${warn}</span><span class="meta">${sp.length} Spieler${sp.length ? ": " + sp.map(p => esc(p.name) + (spStaffel(p) ? " (" + l.nr + spStaffel(p) + ")" : "")).join(", ") : ""}</span></div>`;
   }).join("");
-  staffelnRendern();
+  ligenRendern(); staffelnRendern();
   // Einteilen / Entfernen / Statistik
   auswahl("b_ein_sp", spielerOpts(p => p.status !== "ausgeschieden"), "Spieler wählen …");
   auswahl("b_ein_liga", DATEN.ligen.map(l => opt(l.nr, l.name)).join(""), "Liga wählen …");
@@ -642,6 +650,36 @@ function staffelnRendern() {
   }
   $("b_stf").innerHTML = teile.join("") || "<p class='leer'>Noch keine eingeteilten Spieler.</p>";
   staffelZaehlen();
+}
+function ligenBloecke(n, k) { return Array.from({length: k}, (_, i) => Math.floor(n / k) + (i < n % k ? 1 : 0)); }
+function ligenRendern() {
+  const d = DATEN.einteilung || {reihenfolge: []}, n = d.reihenfolge.length, max = DATEN.max_staffel || 10;
+  const hoechst = Math.max(1, Math.min(DATEN.ligen.length, Math.floor(n / 2))), auto = Math.min(hoechst, Math.max(1, Math.ceil(n / max)));
+  $("b_le_n").innerHTML = Array.from({length: hoechst}, (_, i) => i + 1).map(k =>
+    `<option value="${k}" ${k === auto ? "selected" : ""}>${k} (${ligenBloecke(n, k).join(" / ")} Spieler)${k === auto ? " – Vorschlag" : ""}</option>`).join("");
+  $("b_le_info").textContent = d.sperre || (d.endgueltig ? "Nach dem Anmeldeschluss schon eingeteilt." :
+    d.schluss ? "Anmeldeschluss: " + d.schluss + ". Vorher ist die Einteilung nur vorläufig." : "");
+  $("b_le_ok").disabled = !!d.sperre || n < 2;
+  ligenVorschlag();
+}
+function ligenVorschlag() {
+  const d = DATEN.einteilung || {reihenfolge: []}, nrn = DATEN.ligen.map(l => l.nr).sort((a, b) => a - b);
+  const zu = []; ligenBloecke(d.reihenfolge.length, Number($("b_le_n").value) || 1).forEach((g, i) => { for (let j = 0; j < g; j++) zu.push(nrn[i]); });
+  $("b_le").innerHTML = d.reihenfolge.map((id, i) => {
+    const p = DATEN.spieler.find(p => p.id === id); if (!p) return "";
+    const war = p.status === "angemeldet" ? "neu" : p.liga && p.liga != zu[i] ? "bisher Liga " + p.liga : "";
+    return `<div class="zeile"><span>${i + 1}. <b>${esc(p.dartsmind_name || p.name)}</b> <span class="meta">${p.avg_angegeben ? "Avg " + p.avg_angegeben : "kein Average"}${war ? " · " + war : ""}</span></span>
+      <select data-sp="${p.id}" style="width:auto">${DATEN.ligen.map(l => `<option value="${l.nr}" ${l.nr == zu[i] ? "selected" : ""}>${esc(l.name)}</option>`).join("")}</select></div>`;
+  }).join("") || "<p class='leer'>Noch keine Spieler.</p>";
+}
+function bLigenEinteilen() {
+  const zuordnung = {}, z = {}, max = DATEN.max_staffel || 10;
+  document.querySelectorAll("#b_le select").forEach(s => { zuordnung[s.dataset.sp] = Number(s.value); z[s.value] = (z[s.value] || 0) + 1; });
+  const n = Object.keys(zuordnung).length, voll = Object.keys(z).filter(k => z[k] > max);
+  const gross = voll.length > 0 && n <= max * DATEN.ligen.length;
+  befehl("ligen-einteilen", {zuordnung, gross}, "Ligen so einteilen?\n\n" + Object.keys(z).sort().map(k => "Liga " + k + ": " + z[k] + " Spieler").join("\n") +
+    (gross ? "\n\nAchtung: Liga " + voll.join(", ") + " hat mehr als " + max + " Spieler und spielt ohne Staffeln." : "") +
+    "\n\nDie Discord-Rollen werden angepasst. Ist die Saison schon geplant, wird der Spielplan neu berechnet.");
 }
 function bLigaVoll(nr, n) {
   const l = DATEN.ligen.find(x => x.nr == nr);
@@ -840,5 +878,5 @@ document.addEventListener("DOMContentLoaded", () => {
   anmelden(false);
 });
 </script></main>
-<footer><span class="spruch">Every Dart Counts.</span>Doppel B Liga · Online-Dartliga auf Dartsmind · organisiert auf Discord · Stand 22.12.2026 20:19 Uhr<br>Besucherzählung ohne Cookies mit <a href="https://www.goatcounter.com/help/privacy" rel="noopener">GoatCounter</a><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
+<footer><span class="spruch">Every Dart Counts.</span>Doppel B Liga · Online-Dartliga auf Dartsmind · organisiert auf Discord · Stand 22.12.2026 21:43 Uhr<br>Besucherzählung ohne Cookies mit <a href="https://www.goatcounter.com/help/privacy" rel="noopener">GoatCounter</a><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
 </body></html>
