@@ -97,8 +97,9 @@ Er prüft es und übernimmt es innerhalb von ca. 1 Minute, auch in Discord. Daf�
       <div class="karte bkarte"><h3>Spieler einteilen / verschieben</h3><span class="cmd">/einteilen</span>
         <label for="b_ein_sp">Spieler</label><select id="b_ein_sp"></select>
         <label for="b_ein_liga">Liga</label><select id="b_ein_liga"></select>
-        <p class="meta">Setzt Status „aktiv“ und die Discord-Rollen. Läuft eine Saison, steigt er zur nächsten ein.</p>
-        <div class="leiste"><button class="haupt" onclick="bEinteilen()">Einteilen</button></div></div>
+        <p class="meta">Setzt Status „aktiv“ und die Discord-Rollen. Vor dem Saisonstart kommt er direkt in den Spielplan. Läuft die Saison schon, steigt er zur nächsten ein, oder du nimmst ihn mit dem zweiten Knopf sofort auf.</p>
+        <div class="leiste"><button class="haupt" onclick="bEinteilen()">Einteilen</button>
+          <button onclick="bEinsteigen()">In laufende Saison aufnehmen</button></div></div>
       <div class="karte bkarte"><h3>Spieler entfernen</h3><span class="cmd">/spieler-entfernen</span>
         <label for="b_ent_sp">Spieler</label><select id="b_ent_sp"></select>
         <p class="meta">Nach Regel §12: unter der Hälfte gespielt → alle Spiele annulliert, sonst offene Spiele kampflos für die Gegner.</p>
@@ -110,8 +111,8 @@ Er prüft es und übernimmt es innerhalb von ca. 1 Minute, auch in Discord. Daf�
 
     <div class="bgruppe">Saison</div>
     <div class="karte" style="margin-bottom:14px"><h3>Staffeln einteilen</h3><span class="cmd">/staffel</span>
-      <p class="meta">Hat eine Liga mehr als <b id="b_stf_max">10</b> Spieler, muss sie vor dem Saisonstart in Staffeln (z. B. 3a, 3b) geteilt
-      werden. Jede Staffel spielt ihre eigene Tabelle, Auf- und Abstieg gelten pro Staffel. Nach dem Saisonende werden die Staffeln
+      <p class="meta">Hat eine Liga mehr als <b id="b_stf_max">10</b> Spieler, teilst du sie vor dem Saisonstart in Staffeln (z. B. 3a, 3b)
+      oder lässt sie größer spielen. Jede Staffel spielt ihre eigene Tabelle, Auf- und Abstieg gelten pro Staffel. Nach dem Saisonende werden die Staffeln
       gelöscht und neu eingeteilt. „Vorschlag“ verteilt ausgeglichen nach Average (stärkster in a, zweiter in b … und zurück).</p>
       <div id="b_stf"></div>
       <div class="leiste"><button class="haupt" onclick="bStaffelnSpeichern()">Staffeln speichern</button>
@@ -578,7 +579,7 @@ function befehleRendern() {
   }).join("") : "<p class='leer'>Keine offenen Anmeldungen.</p>";
   $("b_beleg").innerHTML = DATEN.ligen.map(l => {
     const sp = DATEN.spieler.filter(p => p.status === "aktiv" && p.liga == l.nr);
-    const warn = sp.length > (DATEN.max_staffel || 10) ? ` <b style="color:var(--gold)">⚠️ Staffeln nötig</b>` : "";
+    const warn = (DATEN.liga_voll || {})[l.nr] ? ` <b style="color:var(--gold)">⚠️ zu voll</b>` : "";
     return `<div class="zeile"><span><b>${esc(l.name)}</b>${warn}</span><span class="meta">${sp.length} Spieler${sp.length ? ": " + sp.map(p => esc(p.name) + (spStaffel(p) ? " (" + l.nr + spStaffel(p) + ")" : "")).join(", ") : ""}</span></div>`;
   }).join("");
   staffelnRendern();
@@ -628,17 +629,24 @@ function staffelnRendern() {
   for (const l of DATEN.ligen) {
     const sp = DATEN.spieler.filter(p => p.status === "aktiv" && p.liga == l.nr).sort((a, b) => (b.avg_angegeben || 0) - (a.avg_angegeben || 0));
     if (!sp.length) continue;
-    const noetig = Math.ceil(sp.length / max), hat = sp.some(p => spStaffel(p));
-    if (noetig < 2 && !hat) { teile.push(`<div class="zeile"><span><b>${esc(l.name)}</b> · ${sp.length} Spieler</span><span class="meta">keine Teilung nötig</span></div>`); continue; }
+    const lmax = (DATEN.liga_max || {})[l.nr] || max, voll = (DATEN.liga_voll || {})[l.nr];
+    const noetig = Math.ceil(sp.length / lmax), hat = sp.some(p => spStaffel(p));
+    if (noetig < 2 && !hat) { teile.push(`<div class="zeile"><span><b>${esc(l.name)}</b> · ${sp.length} Spieler</span><span class="meta">${sp.length > max ? "spielt größer, von dir erlaubt" : "keine Teilung nötig"}</span></div>`); continue; }
     const n = Math.max(noetig, 2, ...sp.map(p => BUCHST.indexOf(spStaffel(p)) + 1));
     const auswahl = p => `<select data-sp="${p.id}" data-liga="${l.nr}" style="width:auto" onchange="staffelZaehlen()">
       <option value="">–</option>${BUCHST.slice(0, n + 1).map(b => `<option value="${b}" ${spStaffel(p) === b ? "selected" : ""}>${l.nr}${b}</option>`).join("")}</select>`;
     teile.push(`<div style="margin:12px 0 4px"><b>${esc(l.name)}</b> · ${sp.length} Spieler · mindestens ${noetig} Staffel${noetig > 1 ? "n" : ""}
-      <button class="klein" onclick="staffelVorschlag(${l.nr}, ${noetig})">Vorschlag</button> <span class="meta" id="b_stf_z${l.nr}"></span></div>`
+      <button class="klein" onclick="staffelVorschlag(${l.nr}, ${noetig})">Vorschlag</button>
+      ${voll ? `<button class="klein" onclick="bLigaVoll(${l.nr}, ${voll})">Mit ${voll} Spielern spielen</button>` : ""} <span class="meta" id="b_stf_z${l.nr}"></span></div>`
       + sp.map(p => `<div class="zeile"><span>${esc(p.name)} <span class="meta">Avg ${p.avg_angegeben ?? "–"}</span></span>${auswahl(p)}</div>`).join(""));
   }
   $("b_stf").innerHTML = teile.join("") || "<p class='leer'>Noch keine eingeteilten Spieler.</p>";
   staffelZaehlen();
+}
+function bLigaVoll(nr, n) {
+  const l = DATEN.ligen.find(x => x.nr == nr);
+  befehl("liga-voll", {liga: nr, anzahl: n}, l.name + " mit " + n + " Spielern pro Gruppe spielen lassen, statt weiter zu teilen?\n\n" +
+    "Die Saison dauert dort dann " + (n % 2 ? n : n - 1) + " Spieltage (mit Rückrunde doppelt so viele). Ist die Saison schon geplant, wird der Spielplan neu berechnet.");
 }
 function staffelVorschlag(liga, n) {
   const sel = [...document.querySelectorAll(`#b_stf select[data-liga="${liga}"]`)];  // schon nach Average sortiert
@@ -647,8 +655,8 @@ function staffelVorschlag(liga, n) {
   staffelZaehlen();
 }
 function staffelZaehlen() {
-  const max = DATEN.max_staffel || 10;
   for (const l of DATEN.ligen) {
+    const max = (DATEN.liga_max || {})[l.nr] || DATEN.max_staffel || 10;
     const el = $("b_stf_z" + l.nr); if (!el) continue;
     const z = {};
     document.querySelectorAll(`#b_stf select[data-liga="${l.nr}"]`).forEach(s => { z[s.value || "–"] = (z[s.value || "–"] || 0) + 1; });
@@ -690,6 +698,15 @@ function bEinteilen() {
   const sp = $("b_ein_sp").value, l = $("b_ein_liga").value;
   if (!sp || !l) { meldung("Bitte Spieler und Liga wählen.", "fehler"); return; }
   befehl("einteilen", {spieler: sp, liga: Number(l)});
+}
+function bEinsteigen() {
+  const sp = $("b_ein_sp").value, l = $("b_ein_liga").value;
+  if (!sp || !l) { meldung("Bitte Spieler und Liga wählen.", "fehler"); return; }
+  const p = DATEN.spieler.find(p => p.id === sp), li = DATEN.ligen.find(x => x.nr == l);
+  const n = (DATEN.liga_gruppe || {})[l] || 0, voll = n >= ((DATEN.liga_max || {})[l] || 10);
+  befehl("einsteigen", {spieler: sp, liga: Number(l), trotzdem: voll}, (voll ? "Achtung: Dort spielen schon " + n + " Spieler. Trotzdem aufnehmen?\n\n" : "") + p.name + " in die laufende Saison von " + li.name + " aufnehmen?\n\n" +
+    "Er spielt noch gegen alle Gegner, höchstens 2 Spiele pro Spieltag. Reichen die restlichen Spieltage nicht, " +
+    "dauert die Saison dort länger. Eine Vorschau mit allen Spielen gibt es in Discord mit /einsteigen.");
 }
 function bEntfernen() {
   const sp = $("b_ent_sp").value; if (!sp) { meldung("Bitte einen Spieler wählen.", "fehler"); return; }
@@ -823,5 +840,5 @@ document.addEventListener("DOMContentLoaded", () => {
   anmelden(false);
 });
 </script></main>
-<footer><span class="spruch">Every Dart Counts.</span>Doppel B Liga · Online-Dartliga auf Dartsmind · organisiert auf Discord · Stand 22.12.2026 13:10 Uhr<br>Besucherzählung ohne Cookies mit <a href="https://www.goatcounter.com/help/privacy" rel="noopener">GoatCounter</a><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
+<footer><span class="spruch">Every Dart Counts.</span>Doppel B Liga · Online-Dartliga auf Dartsmind · organisiert auf Discord · Stand 22.12.2026 13:18 Uhr<br>Besucherzählung ohne Cookies mit <a href="https://www.goatcounter.com/help/privacy" rel="noopener">GoatCounter</a><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
 </body></html>
