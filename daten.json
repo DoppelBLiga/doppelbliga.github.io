@@ -305,6 +305,30 @@
  "startseite": "",
  "protokoll": [
   {
+   "zeit": "22.12.2026 13:29",
+   "von": "DasBurn",
+   "ok": false,
+   "text": "Die Saison hat noch nicht begonnen. Mit `/einteilen` kommt der Spieler direkt in den Spielplan."
+  },
+  {
+   "zeit": "22.12.2026 13:29",
+   "von": "DasBurn",
+   "ok": true,
+   "text": "Diversion811 ist jetzt in Liga 4 und bei Saison 1 dabei.\nLiga 4 hat erst einen Spieler. Ab zwei Spielern lege ich den Spielplan an."
+  },
+  {
+   "zeit": "22.12.2026 13:28",
+   "von": "DasBurn",
+   "ok": true,
+   "text": "IIMartin10II ist jetzt in Liga 3."
+  },
+  {
+   "zeit": "22.12.2026 13:28",
+   "von": "DasBurn",
+   "ok": false,
+   "text": "Die Saison hat noch nicht begonnen. Mit `/einteilen` kommt der Spieler direkt in den Spielplan."
+  },
+  {
    "zeit": "22.12.2026 13:28",
    "von": "DasBurn",
    "ok": false,
@@ -432,5 +456,5 @@
    "erstellt": "2026-12-21 21:55"
   }
  ],
- "stand": "22.12.2026 13:28"
+ "stand": "22.12.2026 13:29"
 }
