@@ -74,12 +74,12 @@
  ],
  "spiele": [
   {
-   "id": 1,
+   "id": 7,
    "liga": 3,
    "staffel": "",
    "spieltag": 1,
    "heim": "DasBurn",
-   "gast": "DIRKBLN🇩🇪",
+   "gast": "Wall E",
    "status": "offen",
    "heim_legs": null,
    "gast_legs": null,
@@ -93,7 +93,45 @@
    "deadline": "2027-01-17T23:59"
   },
   {
-   "id": 2,
+   "id": 8,
+   "liga": 3,
+   "staffel": "",
+   "spieltag": 1,
+   "heim": "DIRKBLN🇩🇪",
+   "gast": "IIMartin10II",
+   "status": "offen",
+   "heim_legs": null,
+   "gast_legs": null,
+   "heim_avg": null,
+   "gast_avg": null,
+   "heim_180": 0,
+   "gast_180": 0,
+   "heim_hf": 0,
+   "gast_hf": 0,
+   "termin": "",
+   "deadline": "2027-01-17T23:59"
+  },
+  {
+   "id": 9,
+   "liga": 3,
+   "staffel": "",
+   "spieltag": 2,
+   "heim": "IIMartin10II",
+   "gast": "DasBurn",
+   "status": "offen",
+   "heim_legs": null,
+   "gast_legs": null,
+   "heim_avg": null,
+   "gast_avg": null,
+   "heim_180": 0,
+   "gast_180": 0,
+   "heim_hf": 0,
+   "gast_hf": 0,
+   "termin": "",
+   "deadline": "2027-01-24T23:59"
+  },
+  {
+   "id": 10,
    "liga": 3,
    "staffel": "",
    "spieltag": 2,
@@ -112,12 +150,12 @@
    "deadline": "2027-01-24T23:59"
   },
   {
-   "id": 3,
+   "id": 11,
    "liga": 3,
    "staffel": "",
    "spieltag": 3,
-   "heim": "Wall E",
-   "gast": "DasBurn",
+   "heim": "DasBurn",
+   "gast": "DIRKBLN🇩🇪",
    "status": "offen",
    "heim_legs": null,
    "gast_legs": null,
@@ -131,11 +169,30 @@
    "deadline": "2027-01-31T23:59"
   },
   {
-   "id": 4,
+   "id": 12,
+   "liga": 3,
+   "staffel": "",
+   "spieltag": 3,
+   "heim": "IIMartin10II",
+   "gast": "Wall E",
+   "status": "offen",
+   "heim_legs": null,
+   "gast_legs": null,
+   "heim_avg": null,
+   "gast_avg": null,
+   "heim_180": 0,
+   "gast_180": 0,
+   "heim_hf": 0,
+   "gast_hf": 0,
+   "termin": "",
+   "deadline": "2027-01-31T23:59"
+  },
+  {
+   "id": 13,
    "liga": 3,
    "staffel": "",
    "spieltag": 4,
-   "heim": "DIRKBLN🇩🇪",
+   "heim": "Wall E",
    "gast": "DasBurn",
    "status": "offen",
    "heim_legs": null,
@@ -150,7 +207,45 @@
    "deadline": "2027-02-07T23:59"
   },
   {
-   "id": 5,
+   "id": 14,
+   "liga": 3,
+   "staffel": "",
+   "spieltag": 4,
+   "heim": "IIMartin10II",
+   "gast": "DIRKBLN🇩🇪",
+   "status": "offen",
+   "heim_legs": null,
+   "gast_legs": null,
+   "heim_avg": null,
+   "gast_avg": null,
+   "heim_180": 0,
+   "gast_180": 0,
+   "heim_hf": 0,
+   "gast_hf": 0,
+   "termin": "",
+   "deadline": "2027-02-07T23:59"
+  },
+  {
+   "id": 15,
+   "liga": 3,
+   "staffel": "",
+   "spieltag": 5,
+   "heim": "DasBurn",
+   "gast": "IIMartin10II",
+   "status": "offen",
+   "heim_legs": null,
+   "gast_legs": null,
+   "heim_avg": null,
+   "gast_avg": null,
+   "heim_180": 0,
+   "gast_180": 0,
+   "heim_hf": 0,
+   "gast_hf": 0,
+   "termin": "",
+   "deadline": "2027-02-14T23:59"
+  },
+  {
+   "id": 16,
    "liga": 3,
    "staffel": "",
    "spieltag": 5,
@@ -169,12 +264,31 @@
    "deadline": "2027-02-14T23:59"
   },
   {
-   "id": 6,
+   "id": 17,
    "liga": 3,
    "staffel": "",
    "spieltag": 6,
-   "heim": "DasBurn",
-   "gast": "Wall E",
+   "heim": "DIRKBLN🇩🇪",
+   "gast": "DasBurn",
+   "status": "offen",
+   "heim_legs": null,
+   "gast_legs": null,
+   "heim_avg": null,
+   "gast_avg": null,
+   "heim_180": 0,
+   "gast_180": 0,
+   "heim_hf": 0,
+   "gast_hf": 0,
+   "termin": "",
+   "deadline": "2027-02-21T23:59"
+  },
+  {
+   "id": 18,
+   "liga": 3,
+   "staffel": "",
+   "spieltag": 6,
+   "heim": "Wall E",
+   "gast": "IIMartin10II",
    "status": "offen",
    "heim_legs": null,
    "gast_legs": null,
@@ -190,6 +304,18 @@
  ],
  "startseite": "",
  "protokoll": [
+  {
+   "zeit": "22.12.2026 13:28",
+   "von": "DasBurn",
+   "ok": false,
+   "text": "Die Saison hat noch nicht begonnen. Mit `/einteilen` kommt der Spieler direkt in den Spielplan."
+  },
+  {
+   "zeit": "22.12.2026 13:28",
+   "von": "DasBurn",
+   "ok": true,
+   "text": "IIMartin10II ist jetzt in Liga 3 und bei Saison 1 dabei.\n🔄 Spielplan Liga 3 neu berechnet: Liga 3 4 Spieler, 6 Spieltage."
+  },
   {
    "zeit": "22.12.2026 13:09",
    "von": "DasBurn",
@@ -236,8 +362,8 @@
  "statistik": {},
  "vorschlaege": {},
  "saisonende": {
-  "text": "🏆 Meister Liga 3: DasBurn\n⬆️ DasBurn: Liga 3 → Liga 2 (Platz 1)\n⬆️ DIRKBLN🇩🇪: Liga 3 → Liga 2 (Platz 2)\n⬇️ Wall E: Liga 3 → Liga 4 (Platz 3)",
-  "offen": 6
+  "text": "🏆 Meister Liga 3: DasBurn\n⬆️ DasBurn: Liga 3 → Liga 2 (Platz 1)\n⬆️ DIRKBLN🇩🇪: Liga 3 → Liga 2 (Platz 2)\n⬇️ IIMartin10II: Liga 3 → Liga 4 (Platz 3)\n⬇️ Wall E: Liga 3 → Liga 4 (Platz 4)",
+  "offen": 12
  },
  "max_staffel": 10,
  "liga_max": {
@@ -306,5 +432,5 @@
    "erstellt": "2026-12-21 21:55"
   }
  ],
- "stand": "22.12.2026 13:18"
+ "stand": "22.12.2026 13:28"
 }
