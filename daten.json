@@ -100,6 +100,12 @@
  "startseite": "",
  "protokoll": [
   {
+   "zeit": "23.12.2026 15:40",
+   "von": "DasBurn",
+   "ok": true,
+   "text": "Motivationsnachricht geht an 1 Person raus. Ergebnis steht gleich in #bot-log."
+  },
+  {
    "zeit": "22.12.2026 13:29",
    "von": "DasBurn",
    "ok": false,
@@ -293,5 +299,5 @@
    "erstellt": "2026-12-21 21:55"
   }
  ],
- "stand": "23.12.2026 14:54"
+ "stand": "23.12.2026 15:40"
 }
