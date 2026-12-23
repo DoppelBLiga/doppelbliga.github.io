@@ -80,6 +80,14 @@
    "status": "angemeldet"
   },
   {
+   "id": "43ffc8ce9a",
+   "name": "Terrier45",
+   "dartsmind_name": "Terrier45",
+   "avg_angegeben": 49.0,
+   "liga": null,
+   "status": "angemeldet"
+  },
+  {
    "id": "fa5b7b3a1f",
    "name": "VAN DER BEN",
    "dartsmind_name": "VAN DER BEN",
@@ -202,7 +210,8 @@
   "92f616de97": 1,
   "ebe3069ea7": 1,
   "42b48f03f9": 1,
-  "fa5b7b3a1f": 1
+  "fa5b7b3a1f": 1,
+  "43ffc8ce9a": 1
  },
  "saisonende": {
   "text": "Keine Auf- oder Absteiger.",
@@ -212,6 +221,7 @@
  "einteilung": {
   "reihenfolge": [
    "ebe3069ea7",
+   "43ffc8ce9a",
    "39b8c25453",
    "846758fe5c",
    "a0fceb3c27",
@@ -309,5 +319,5 @@
    "erstellt": "2026-12-21 21:55"
   }
  ],
- "stand": "23.12.2026 18:02"
+ "stand": "23.12.2026 23:49"
 }
