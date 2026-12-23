@@ -266,6 +266,12 @@ Er prüft es und übernimmt es innerhalb von ca. 1 Minute, auch in Discord. Daf�
         <button onclick="WAHL_SPIELER=null;spielerListe();$('spform').hidden=true">Abbrechen</button></div>
     </div>
     <div class="karte tabwrap" id="sptab"></div>
+    <div class="karte" style="margin-top:16px"><h3>Auf dem Server, aber nicht angemeldet <span id="na_n"></span></h3>
+      <p class="meta">Diese Liste sieht nur die Ligaleitung. Der Bot schickt die Nachricht als Direktnachricht, jede Person bekommt
+      höchstens alle 14 Tage eine und kann weitere abbestellen.</p>
+      <div class="leiste"><button class="haupt" id="na_alle" onclick="motivieren('alle')" disabled>📣 Alle motivieren</button></div>
+      <div id="na_liste"><p class="leer">Wird geladen …</p></div>
+      <details style="margin-top:12px"><summary>Text der Nachricht ansehen</summary><pre id="na_text" style="white-space:pre-wrap;font:inherit"></pre></details></div>
   </div>
 
   <div id="t_spiele" hidden>
@@ -392,6 +398,7 @@ async function laden() {
   if (!r.ok) { meldung("Daten konnten nicht geladen werden (" + r.status + ").", "fehler"); return; }
   DATEN = await r.json();
   $("inhalt").hidden = false;
+  internLaden();
   $("stand").textContent = "Datenstand " + (DATEN.stand || "?");
   $("starttext").value = DATEN.startseite || "";
   vorschau();
@@ -460,6 +467,32 @@ function spielerListe() {
     <td><button class="klein" onclick="spielerWaehlen('${p.id}')">Bearbeiten</button></td></tr>`).join("");
   $("sptab").innerHTML = rows ? `<table><tr><th class="l">Anzeigename</th><th class="l">Dartsmind</th><th>Avg</th>
     <th class="l">Liga</th><th class="l">Status</th><th></th></tr>${rows}</table>` : "<p class='leer'>Noch keine Spieler.</p>";
+}
+// Nicht Angemeldete: liegen in einem Release-Entwurf, den nur Leute mit Schreibrecht sehen (daten.json ist öffentlich)
+let INTERN = null;
+async function internLaden() {
+  try {
+    const r = await gh("GET", "/releases?per_page=100&t=" + Date.now());
+    if (!r.ok) throw new Error(r.status);
+    const e = (await r.json()).find(x => x.draft && x.tag_name === "admin-intern");
+    INTERN = e ? JSON.parse(e.body) : null;
+  } catch (e) { INTERN = null; }
+  internRendern();
+}
+function internRendern() {
+  const d = INTERN, leute = d ? d.leute : [], frei = leute.filter(p => !p.sperre);
+  $("na_n").textContent = d ? "(" + leute.length + ")" : "";
+  $("na_alle").disabled = !frei.length;
+  $("na_alle").textContent = "📣 Alle motivieren" + (frei.length ? " (" + frei.length + ")" : "");
+  $("na_text").textContent = d ? d.text : "";
+  $("na_liste").innerHTML = !d ? "<p class='leer'>Die Liste ist noch nicht da. Der Bot legt sie spätestens 1 bis 2 Minuten nach dem Start an.</p>" :
+    !d.moeglich ? "<p class='leer'>Der Bot darf die Mitgliederliste nicht lesen. Bitte im Discord-Entwicklerportal „Server Members Intent“ einschalten.</p>" :
+    leute.map(p => `<div class="zeile"><span><b>${esc(p.name)}</b> <span class="meta">${p.seit ? "seit " + esc(p.seit) : ""}${p.sperre ? " · " + esc(p.sperre) : ""}</span></span>
+      ${p.sperre ? "" : `<button class="klein" onclick="motivieren('${p.id}')">Motivieren</button>`}</div>`).join("") || "<p class='leer'>Alle auf dem Server sind angemeldet. 🎉</p>";
+}
+function motivieren(wen) {
+  const p = INTERN.leute.find(p => p.id === wen), n = INTERN.leute.filter(p => !p.sperre).length;
+  befehl("motivieren", {wen}, (p ? p.name : n + (n === 1 ? " Person" : " Personen")) + " per Direktnachricht zur Anmeldung einladen?\n\nDen Text kannst du unter der Liste ansehen.");
 }
 function spielerWaehlen(id, still) {
   const p = DATEN.spieler.find(p => p.id === id);
@@ -879,5 +912,5 @@ document.addEventListener("DOMContentLoaded", () => {
   anmelden(false);
 });
 </script></main>
-<footer><span class="spruch">Every Dart Counts.</span>Doppel B Liga · Online-Dartliga auf Dartsmind · organisiert auf Discord · Stand 22.12.2026 22:55 Uhr<br>Besucherzählung ohne Cookies mit <a href="https://www.goatcounter.com/help/privacy" rel="noopener">GoatCounter</a><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
+<footer><span class="spruch">Every Dart Counts.</span>Doppel B Liga · Online-Dartliga auf Dartsmind · organisiert auf Discord · Stand 23.12.2026 14:54 Uhr<br>Besucherzählung ohne Cookies mit <a href="https://www.goatcounter.com/help/privacy" rel="noopener">GoatCounter</a><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
 </body></html>
