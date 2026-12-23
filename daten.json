@@ -80,6 +80,14 @@
    "status": "angemeldet"
   },
   {
+   "id": "fa5b7b3a1f",
+   "name": "VAN DER BEN",
+   "dartsmind_name": "VAN DER BEN",
+   "avg_angegeben": 40.0,
+   "liga": null,
+   "status": "angemeldet"
+  },
+  {
    "id": "42b48f03f9",
    "name": "Vermi",
    "dartsmind_name": "VERMI",
@@ -193,7 +201,8 @@
   "093680cf35": 1,
   "92f616de97": 1,
   "ebe3069ea7": 1,
-  "42b48f03f9": 1
+  "42b48f03f9": 1,
+  "fa5b7b3a1f": 1
  },
  "saisonende": {
   "text": "Keine Auf- oder Absteiger.",
@@ -209,6 +218,7 @@
    "92f616de97",
    "42b48f03f9",
    "7a21c7a7a5",
+   "fa5b7b3a1f",
    "093680cf35"
   ],
   "sperre": null,
@@ -299,5 +309,5 @@
    "erstellt": "2026-12-21 21:55"
   }
  ],
- "stand": "23.12.2026 15:40"
+ "stand": "23.12.2026 18:02"
 }
