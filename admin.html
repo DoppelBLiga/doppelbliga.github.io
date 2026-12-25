@@ -175,9 +175,8 @@ Er prüft es und übernimmt es innerhalb von ca. 1 Minute, auch in Discord. Daf�
       <div class="karte bkarte"><h3>Rangliste</h3><span class="cmd">/rangliste</span><div id="b_rk_liste"></div></div>
       <div class="karte bkarte"><h3>Ranking-Spiel werten</h3><span class="cmd">/ranking-werten</span>
         <label for="b_rk_m">Spiel</label><select id="b_rk_m" onchange="rkNamen()"></select>
-        <div class="felder"><div><label for="b_rk_h">Legs <span id="b_rk_lh">🏠</span></label><input id="b_rk_h" inputmode="numeric"></div>
-          <div><label for="b_rk_g">Legs <span id="b_rk_lg">✈️</span></label><input id="b_rk_g" inputmode="numeric"></div></div>
-        <p class="meta">First to 3. Ein schon gewertetes Spiel wird neu verrechnet. Für Einsprüche und vergessene Bestätigungen.</p>
+        <label for="b_rk_s">Leg-Stand je Set (<span id="b_rk_lh">🏠</span> : <span id="b_rk_lg">✈️</span>)</label><input id="b_rk_s" placeholder="z. B. 3:1 1:3 3:2">
+        <p class="meta">Jedes Set First to 3, durch Leerzeichen getrennt, Legs des Suchenden (🏠) zuerst. Ein schon gewertetes Spiel wird neu verrechnet. Für Einsprüche und vergessene Bestätigungen.</p>
         <div class="leiste"><button class="haupt" onclick="bRkWerten()">Werten</button></div></div>
       <div class="karte bkarte"><h3>Ranking-Spiel annullieren</h3><span class="cmd">/ranking-annullieren</span>
         <label for="b_rk_a">Spiel</label><select id="b_rk_a"></select>
@@ -210,7 +209,7 @@ Er prüft es und übernimmt es innerhalb von ca. 1 Minute, auch in Discord. Daf�
       <tr><td class="l"><span class="cmd">/meine-spiele</span></td><td class="l">Eigene Spiele, Termine und Ergebnisse</td></tr>
       <tr><td class="l"><span class="cmd">/statistik</span></td><td class="l">Statistik eines Spielers über alle Saisons</td></tr>
       <tr><td class="l"><span class="cmd">/webseite</span></td><td class="l">Link zur Liga-Webseite</td></tr>
-      <tr><td class="l"><span class="cmd">/gegnersuche</span></td><td class="l">Ranking: jetzt einen Gegner suchen (gilt 30 Minuten, First to 3)</td></tr>
+      <tr><td class="l"><span class="cmd">/gegnersuche</span></td><td class="l">Ranking: jetzt einen Gegner suchen (gilt 30 Minuten, Sets à First to 3)</td></tr>
       <tr><td class="l"><span class="cmd">/rangliste</span></td><td class="l">Ranking: Elo-Rangliste und eigener Platz</td></tr>
       <tr><td class="l">Knöpfe im Spiel-Thread</td><td class="l">Termin vorschlagen · Ergebnis melden · Ligaleitung rufen</td></tr>
     </table></div>
@@ -838,10 +837,10 @@ function rkNamen() {
   $("b_rk_lh").textContent = m ? m.heim + " 🏠" : "🏠"; $("b_rk_lg").textContent = m ? m.gast + " ✈️" : "✈️";
 }
 function bRkWerten() {
-  const m = $("b_rk_m").value, h = $("b_rk_h").value.trim(), g = $("b_rk_g").value.trim();
-  if (!m || h === "" || g === "") { meldung("Bitte Spiel und beide Legs eintragen.", "fehler"); return; }
-  befehl("ranking-werten", {spiel: Number(m), heim_legs: Number(h), gast_legs: Number(g)}, "Ranking-Spiel #" + m + " mit " + h + ":" + g + " werten?");
-  $("b_rk_h").value = ""; $("b_rk_g").value = "";
+  const m = $("b_rk_m").value, s = $("b_rk_s").value.trim();
+  if (!m || !s) { meldung("Bitte Spiel und den Leg-Stand jedes Sets eintragen.", "fehler"); return; }
+  befehl("ranking-werten", {spiel: Number(m), saetze: s}, "Ranking-Spiel #" + m + " mit den Sets " + s + " werten?");
+  $("b_rk_s").value = "";
 }
 function bRkAnnullieren() {
   const m = $("b_rk_a").value; if (!m) { meldung("Bitte ein Spiel wählen.", "fehler"); return; }
@@ -912,5 +911,5 @@ document.addEventListener("DOMContentLoaded", () => {
   anmelden(false);
 });
 </script></main>
-<footer><span class="spruch">Every Dart Counts.</span>Doppel B Liga · Online-Dartliga auf Dartsmind · organisiert auf Discord · Stand 24.12.2026 20:04 Uhr<br>Besucherzählung ohne Cookies mit <a href="https://www.goatcounter.com/help/privacy" rel="noopener">GoatCounter</a><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
+<footer><span class="spruch">Every Dart Counts.</span>Doppel B Liga · Online-Dartliga auf Dartsmind · organisiert auf Discord · Stand 25.12.2026 08:42 Uhr<br>Besucherzählung ohne Cookies mit <a href="https://www.goatcounter.com/help/privacy" rel="noopener">GoatCounter</a><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
 </body></html>
