@@ -88,6 +88,14 @@
    "status": "angemeldet"
   },
   {
+   "id": "f027173eb5",
+   "name": "TzancaU",
+   "dartsmind_name": "TzancaU",
+   "avg_angegeben": 45.0,
+   "liga": null,
+   "status": "angemeldet"
+  },
+  {
    "id": "fa5b7b3a1f",
    "name": "VAN DER BEN",
    "dartsmind_name": "VAN DER BEN",
@@ -202,16 +210,17 @@
  ],
  "statistik": {},
  "vorschlaege": {
-  "7a21c7a7a5": 1,
+  "7a21c7a7a5": 2,
   "846758fe5c": 1,
   "39b8c25453": 1,
   "a0fceb3c27": 1,
-  "093680cf35": 1,
+  "093680cf35": 2,
   "92f616de97": 1,
   "ebe3069ea7": 1,
-  "42b48f03f9": 1,
-  "fa5b7b3a1f": 1,
-  "43ffc8ce9a": 1
+  "42b48f03f9": 2,
+  "fa5b7b3a1f": 2,
+  "43ffc8ce9a": 1,
+  "f027173eb5": 2
  },
  "saisonende": {
   "text": "Keine Auf- oder Absteiger.",
@@ -226,6 +235,7 @@
    "846758fe5c",
    "a0fceb3c27",
    "92f616de97",
+   "f027173eb5",
    "42b48f03f9",
    "7a21c7a7a5",
    "fa5b7b3a1f",
@@ -319,5 +329,5 @@
    "erstellt": "2026-12-21 21:55"
   }
  ],
- "stand": "25.12.2026 08:50"
+ "stand": "25.12.2026 22:54"
 }
