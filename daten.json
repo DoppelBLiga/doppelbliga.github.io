@@ -291,6 +291,15 @@
  ],
  "ranking_spiele": [
   {
+   "id": 7,
+   "heim": "DIRKBLN🇩🇪",
+   "gast": "Airidarts",
+   "status": "offen",
+   "heim_legs": null,
+   "gast_legs": null,
+   "erstellt": "2026-12-26 23:18"
+  },
+  {
    "id": 6,
    "heim": "DIRKBLN🇩🇪",
    "gast": "Airidarts",
@@ -345,5 +354,5 @@
    "erstellt": "2026-12-21 21:55"
   }
  ],
- "stand": "26.12.2026 21:46"
+ "stand": "26.12.2026 23:19"
 }
