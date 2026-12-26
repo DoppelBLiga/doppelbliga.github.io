@@ -294,9 +294,9 @@
    "id": 7,
    "heim": "DIRKBLN🇩🇪",
    "gast": "Airidarts",
-   "status": "offen",
-   "heim_legs": null,
-   "gast_legs": null,
+   "status": "gemeldet",
+   "heim_legs": 8,
+   "gast_legs": 11,
    "erstellt": "2026-12-26 23:18"
   },
   {
@@ -354,5 +354,5 @@
    "erstellt": "2026-12-21 21:55"
   }
  ],
- "stand": "26.12.2026 23:19"
+ "stand": "26.12.2026 23:20"
 }
