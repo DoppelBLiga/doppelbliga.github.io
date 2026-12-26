@@ -269,9 +269,16 @@
  "ranking": [
   {
    "name": "DIRKBLN🇩🇪",
-   "elo": 1035,
-   "spiele": 5,
-   "siege": 4,
+   "elo": 1049,
+   "spiele": 6,
+   "siege": 5,
+   "niederlagen": 1
+  },
+  {
+   "name": "Airidarts",
+   "elo": 986,
+   "spiele": 1,
+   "siege": 0,
    "niederlagen": 1
   },
   {
@@ -287,9 +294,9 @@
    "id": 6,
    "heim": "DIRKBLN🇩🇪",
    "gast": "Airidarts",
-   "status": "offen",
-   "heim_legs": null,
-   "gast_legs": null,
+   "status": "bestaetigt",
+   "heim_legs": 3,
+   "gast_legs": 2,
    "erstellt": "2026-12-26 20:56"
   },
   {
@@ -338,5 +345,5 @@
    "erstellt": "2026-12-21 21:55"
   }
  ],
- "stand": "26.12.2026 20:57"
+ "stand": "26.12.2026 21:46"
 }
