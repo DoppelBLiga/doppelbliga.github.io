@@ -420,6 +420,7 @@ async function warteschlange() {
     const warOffen = $("schlange").dataset.offen === "1";
     $("schlange").hidden = true; $("schlange").dataset.offen = "";
     if (warOffen) {
+      for (const k in SCORING_NEU) delete SCORING_NEU[k];
       await laden();
       const p = (DATEN.protokoll || [])[0];
       if (p) meldung((p.ok ? "✅ Übernommen: " : "❌ Abgelehnt: ") + esc(p.text) +
@@ -463,9 +464,19 @@ function spielerListe() {
   const rows = DATEN.spieler.map(p => `<tr class="${p.id === WAHL_SPIELER ? "gewaehlt" : ""}">
     <td class="l"><b>${esc(p.name)}</b></td><td class="l">${esc(p.dartsmind_name)}</td><td>${p.avg_angegeben ?? "–"}</td>
     <td class="l">${esc(ligaLabel(p.liga, spStaffel(p)))}</td><td class="l meta">${esc(p.status)}</td>
+    <td><input type="checkbox" class="sc" style="width:22px;height:22px;margin:0;padding:0;cursor:pointer" aria-label="Scoring für ${esc(p.name)}" ${scoringAn(p.id) ? "checked" : ""} ${p.status === "ausgeschieden" ? "disabled" : ""} onchange="scoringSetzen('${p.id}', this)"></td>
     <td><button class="klein" onclick="spielerWaehlen('${p.id}')">Bearbeiten</button></td></tr>`).join("");
   $("sptab").innerHTML = rows ? `<table><tr><th class="l">Anzeigename</th><th class="l">Dartsmind</th><th>Avg</th>
-    <th class="l">Liga</th><th class="l">Status</th><th></th></tr>${rows}</table>` : "<p class='leer'>Noch keine Spieler.</p>";
+    <th class="l">Liga</th><th class="l">Status</th><th>Scoring</th><th></th></tr>${rows}</table>
+    <p class="meta">Haken bei „Scoring“: Der Spieler darf in „Mein Bereich“ mit der Handykamera spielen. Der Knopf „Ans Board“ erscheint nur bei Spielen, in denen beide freigeschaltet sind. Freigeschaltet: ${DATEN.spieler.filter(p => scoringAn(p.id)).length}</p>` : "<p class='leer'>Noch keine Spieler.</p>";
+}
+// Ein gesetzter Haken bleibt sichtbar, bis der Bot ihn übernommen hat
+const SCORING_NEU = {};
+function scoringAn(id) { const an = (DATEN.scoring || []).includes(id); if (SCORING_NEU[id] === an) delete SCORING_NEU[id]; return id in SCORING_NEU ? SCORING_NEU[id] : an; }
+async function scoringSetzen(id, feld) {
+  SCORING_NEU[id] = feld.checked; feld.disabled = true;
+  if (!await senden({art: "befehl", befehl: "scoring", spieler: id, an: feld.checked})) delete SCORING_NEU[id];
+  spielerListe();
 }
 // Nicht Angemeldete: liegen in einem Release-Entwurf, den nur Leute mit Schreibrecht sehen (daten.json ist öffentlich)
 let INTERN = null;
@@ -911,5 +922,5 @@ document.addEventListener("DOMContentLoaded", () => {
   anmelden(false);
 });
 </script></main>
-<footer><span class="spruch">Every Dart Counts.</span>Doppel B Liga · Online-Dartliga auf Dartsmind · organisiert auf Discord · Stand 29.12.2026 18:54 Uhr<br>Besucherzählung ohne Cookies mit <a href="https://www.goatcounter.com/help/privacy" rel="noopener">GoatCounter</a><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
+<footer><span class="spruch">Every Dart Counts.</span>Doppel B Liga · Online-Dartliga auf Dartsmind · organisiert auf Discord · Stand 29.12.2026 18:57 Uhr<br>Besucherzählung ohne Cookies mit <a href="https://www.goatcounter.com/help/privacy" rel="noopener">GoatCounter</a><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
 </body></html>
