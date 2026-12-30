@@ -53,7 +53,7 @@
    "dartsmind_name": "FAB K P",
    "avg_angegeben": 50.5,
    "liga": null,
-   "status": "angemeldet"
+   "status": "ausgeschieden"
   },
   {
    "id": "92f616de97",
@@ -155,6 +155,12 @@
  "spiele": [],
  "startseite": "",
  "protokoll": [
+  {
+   "zeit": "30.12.2026 16:48",
+   "von": "DasBurn",
+   "ok": true,
+   "text": "Capo73 wurde aus der Liga genommen."
+  },
   {
    "zeit": "29.12.2026 18:59",
    "von": "DasBurn",
@@ -267,7 +273,6 @@
   "f027173eb5": 2,
   "965fb367c2": 2,
   "c8f0359038": 1,
-  "8fbb02bf0c": 1,
   "d90f1540c6": 1
  },
  "saisonende": {
@@ -280,7 +285,6 @@
    "ebe3069ea7",
    "c8f0359038",
    "d90f1540c6",
-   "8fbb02bf0c",
    "43ffc8ce9a",
    "39b8c25453",
    "846758fe5c",
@@ -437,5 +441,5 @@
    "erstellt": "2026-12-21 21:55"
   }
  ],
- "stand": "30.12.2026 16:42"
+ "stand": "30.12.2026 16:48"
 }
