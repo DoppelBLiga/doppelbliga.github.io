@@ -40,6 +40,14 @@
    "status": "angemeldet"
   },
   {
+   "id": "d90f1540c6",
+   "name": "Capo",
+   "dartsmind_name": "Capo",
+   "avg_angegeben": 50.5,
+   "liga": null,
+   "status": "angemeldet"
+  },
+  {
    "id": "8fbb02bf0c",
    "name": "Capo73",
    "dartsmind_name": "FAB K P",
@@ -259,7 +267,8 @@
   "f027173eb5": 2,
   "965fb367c2": 2,
   "c8f0359038": 1,
-  "8fbb02bf0c": 1
+  "8fbb02bf0c": 1,
+  "d90f1540c6": 1
  },
  "saisonende": {
   "text": "Keine Auf- oder Absteiger.",
@@ -270,6 +279,7 @@
   "reihenfolge": [
    "ebe3069ea7",
    "c8f0359038",
+   "d90f1540c6",
    "8fbb02bf0c",
    "43ffc8ce9a",
    "39b8c25453",
@@ -315,6 +325,7 @@
   "43ffc8ce9a",
   "fa5b7b3a1f",
   "92f616de97",
+  "d90f1540c6",
   "39b8c25453",
   "8fbb02bf0c",
   "846758fe5c",
@@ -426,5 +437,5 @@
    "erstellt": "2026-12-21 21:55"
   }
  ],
- "stand": "30.12.2026 16:41"
+ "stand": "30.12.2026 16:42"
 }
