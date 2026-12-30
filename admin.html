@@ -469,7 +469,7 @@ function spielerListe() {
     <td><button class="klein" onclick="spielerWaehlen('${p.id}')">Bearbeiten</button></td></tr>`).join("");
   $("sptab").innerHTML = rows ? `<table><tr><th class="l">Anzeigename</th><th class="l">Dartsmind</th><th>Avg</th>
     <th class="l">Liga</th><th class="l">Status</th><th>Scoring</th><th class="l">Liga-App</th><th></th></tr>${rows}</table>
-    <p class="meta">Haken bei „Scoring“: Der Spieler darf in der Liga-App mit der Handykamera spielen. Der Knopf „Ans Board“ erscheint nur bei Spielen, in denen beide freigeschaltet sind und die Liga-App in den letzten 30 Tagen benutzt haben. Freigeschaltet: ${DATEN.spieler.filter(p => scoringAn(p.id)).length}</p>
+    <p class="meta">Haken bei „Scoring“: Der Spieler darf in der Liga-App mit der Handykamera spielen. Er ist bei allen gesetzt, auch bei neuen Spielern. Nimm ihn weg, um jemanden zu sperren. Der Knopf „Ans Board“ erscheint nur bei Spielen, in denen beide freigeschaltet sind und die Liga-App in den letzten 30 Tagen benutzt haben. Freigeschaltet: ${DATEN.spieler.filter(p => scoringAn(p.id)).length}</p>
     <p class="meta">Liga-App: Version und letzter Tag der Nutzung. Gezählt wird, wer sich in der Android-App angemeldet hat. Ob jemand sie wieder gelöscht hat, lässt sich nicht sehen. Mit App: ${DATEN.spieler.filter(p => (DATEN.app || {})[p.id]).length} von ${DATEN.spieler.length}</p>` : "<p class='leer'>Noch keine Spieler.</p>";
 }
 // Ein gesetzter Haken bleibt sichtbar, bis der Bot ihn übernommen hat
@@ -925,5 +925,5 @@ document.addEventListener("DOMContentLoaded", () => {
   anmelden(false);
 });
 </script></main>
-<footer><span class="spruch">Every Dart Counts.</span>Doppel B Liga · Online-Dartliga auf Dartsmind · organisiert auf Discord · Stand 30.12.2026 10:03 Uhr<br>Besucherzählung ohne Cookies mit <a href="https://www.goatcounter.com/help/privacy" rel="noopener">GoatCounter</a><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
+<footer><span class="spruch">Every Dart Counts.</span>Doppel B Liga · Online-Dartliga auf Dartsmind · organisiert auf Discord · Stand 30.12.2026 10:10 Uhr<br>Besucherzählung ohne Cookies mit <a href="https://www.goatcounter.com/help/privacy" rel="noopener">GoatCounter</a><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
 </body></html>
