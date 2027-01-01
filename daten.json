@@ -150,6 +150,14 @@
    "avg_angegeben": 49.0,
    "liga": null,
    "status": "angemeldet"
+  },
+  {
+   "id": "cc3d397cb5",
+   "name": "Willi1968",
+   "dartsmind_name": "Willi1968",
+   "avg_angegeben": 40.5,
+   "liga": null,
+   "status": "angemeldet"
   }
  ],
  "spiele": [],
@@ -265,7 +273,7 @@
   "39b8c25453": 1,
   "a0fceb3c27": 1,
   "093680cf35": 2,
-  "92f616de97": 2,
+  "92f616de97": 1,
   "ebe3069ea7": 1,
   "42b48f03f9": 2,
   "fa5b7b3a1f": 2,
@@ -273,7 +281,8 @@
   "f027173eb5": 2,
   "965fb367c2": 2,
   "c8f0359038": 1,
-  "d90f1540c6": 1
+  "d90f1540c6": 1,
+  "cc3d397cb5": 2
  },
  "saisonende": {
   "text": "Keine Auf- oder Absteiger.",
@@ -294,6 +303,7 @@
    "42b48f03f9",
    "7a21c7a7a5",
    "965fb367c2",
+   "cc3d397cb5",
    "fa5b7b3a1f",
    "093680cf35"
   ],
@@ -321,6 +331,7 @@
  },
  "staffeln": {},
  "scoring": [
+  "cc3d397cb5",
   "7a21c7a7a5",
   "c8f0359038",
   "965fb367c2",
@@ -445,5 +456,5 @@
    "erstellt": "2026-12-21 21:55"
   }
  ],
- "stand": "31.12.2026 17:09"
+ "stand": "01.01.2027 01:19"
 }
